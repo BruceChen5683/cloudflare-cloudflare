@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+.skip-link:not(:focus){position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.ss-header{background:#fafcfb}.ss-header a,.ss-footer a{padding-block:8px}.ss-header img{display:inline-block}.ss-footer{background:#e5f1ea}.ss-footer section a{display:block}.ss-footer h2{font-size:18px}.recovery-form,.extras{display:grid;gap:16px}.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.recovery-form label,.recovery-result label{display:grid;gap:6px;font-weight:600}.recovery-form :is(input:not([type=checkbox]),select),.recovery-result textarea{width:100%;padding:10px 12px;min-height:48px}.recovery-form .tick{display:flex;align-items:center;min-height:40px}.tick input{accent-color:#005845}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:16px;background:#eff6f2}th{background:#cee6d9}.tool-return{display:inline-block;margin-top:24px}@media(max-width:650px){.field-pair{grid-template-columns:minmax(0,1fr);gap:10px}.recovery-form{gap:10px}.table-scroll table{min-width:560px}}
+.inner h1,.inner h2{text-wrap:balance}.inner p{line-height:1.75;text-wrap:pretty;overflow-wrap:anywhere}.inner .ss-section[data-band]{background:#e6eeea}.inner a{color:#205444;text-underline-offset:.2em}.policy-index{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}.policy-index a,.policy-return a{display:inline-flex;align-items:center;min-height:44px}.policy-return{width:min(100% - 40px,82ch);margin:0 auto 48px}.contact-form{display:grid;gap:8px;max-width:48rem}.contact-form label{font-weight:650}.contact-form input,.contact-form textarea{font:inherit;border:1.5px solid #637970;background:white;color:#142e24;padding:12px;border-radius:5px;min-width:0}.contact-form textarea{resize:vertical}.contact-form label:not(:first-child){margin-top:8px}.contact-form input:hover,.contact-form textarea:hover{border-color:#163f32;background:#f1f7f3}.contact-form button{font:inherit;font-weight:700;background:#245b48;color:white;border:none;border-radius:5px;min-height:48px;cursor:pointer}.contact-form button:hover{background:#184431}.contact-form button:active{background:#103525;transform:translateY(2px)}.contact-form button:disabled{background:#546f62}.contact-form :focus-visible,.policy-index a:focus-visible{outline:3px solid #2d674c;outline-offset:3px}.contact-scope{background:#e6eeea;padding:clamp(20px,3vw,40px);border-radius:8px}.contact-scope h2{font-size:1.35rem}.contact-scope section+section{margin-top:2rem}

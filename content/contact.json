@@ -1,0 +1,48 @@
+{
+  "title": "联系维护者｜cloudflare",
+  "description": "通过站内表单反馈用量排查结果、值班需求、服务费用或隐私问题。",
+  "h1": "联系维护者",
+  "heroText": "通过本页表单给维护者留言。请留下可回复的联系方式；这里不是实时值班渠道，不承诺固定回复时间。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "results",
+      "title": "结果或流程反馈",
+      "body": "如果[站点异常排查](/)的结果不符合预期，请提供脱敏的输入片段、时间范围、实际结果和预期结果。缺少功能时，请说明值班时卡在哪一步。"
+    },
+    {
+      "id": "requests",
+      "title": "费用与隐私请求",
+      "body": "请说明要核对的事项，方便维护者定位记录。",
+      "items": [
+        {
+          "title": "本站服务",
+          "body": "询问[试点服务与费用](/pricing/)时，请注明服务名称；如已有付款，附订单编号即可，不要填写支付卡资料。"
+        },
+        {
+          "title": "更正或删除留言",
+          "body": "按[数据处理说明](/privacy/)提出请求，请附原留言的大致日期及当时留下的联系方式，不要重发敏感内容。"
+        }
+      ]
+    },
+    {
+      "id": "urgent",
+      "title": "生产事故请走值班渠道",
+      "body": "如果账户疑似被盗用、资源正在被删，或要申诉 Cloudflare 账单，请联系团队值班人员或 Cloudflare 官方支持，不要等待本站回复。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "联系维护者",
+        "url": "https://site.example/contact/",
+        "author": {
+          "@type": "Organization",
+          "name": "cloudflare"
+        }
+      }
+    ]
+  }
+}

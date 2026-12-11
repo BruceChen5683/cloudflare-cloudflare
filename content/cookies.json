@@ -1,0 +1,29 @@
+{
+  "title": "浏览器存储说明｜cloudflare",
+  "description": "了解浏览器站点数据和本地交接单的区别，以及如何清理设备上的记录。",
+  "h1": "浏览器存储说明",
+  "heroText": "在共用设备上排查生产站时，交还设备前请检查浏览器数据和下载目录。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "site-data",
+      "title": "管理站点数据",
+      "body": "可在浏览器设置中按站点查看和清除网页保存的数据。清理前，先留好需要移交的排查结果。"
+    },
+    {
+      "id": "downloads",
+      "title": "检查本地文件",
+      "body": "浏览器清除站点数据不会删除已下载的交接单。到保存文件的位置处理副本，并检查是否曾同步到共用目录。"
+    },
+    {
+      "id": "questions",
+      "title": "其他数据问题",
+      "body": "想了解网站如何处理你主动提交的信息，请看[数据处理说明](/privacy/)；如需询问某次访问，可[联系维护者](/contact/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/cookies/"
+  }
+}

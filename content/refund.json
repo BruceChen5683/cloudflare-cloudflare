@@ -1,0 +1,29 @@
+{
+  "title": "退款说明｜cloudflare",
+  "description": "区分本网站服务费用和 Cloudflare 账单，了解如何核对收费并提出退款请求。",
+  "h1": "退款说明",
+  "heroText": "本页处理的是本网站服务收费问题。Cloudflare 的用量账单应向 Cloudflare 核对，本网站不能撤销该平台的费用。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "scope",
+      "title": "先确认收费方",
+      "body": "收到支付记录时，先核对收款方和购买项目。本站的服务项目见[服务与费用](/pricing/)。"
+    },
+    {
+      "id": "request",
+      "title": "提出退款请求",
+      "body": "通过[联系表单](/contact/)说明退款原因，附订单编号和扣款日期。请勿发送支付卡号、账户密码或备份凭据。"
+    },
+    {
+      "id": "rights",
+      "title": "确认适用条件",
+      "body": "退款按购买时确认的条款和适用法律处理。有关服务责任的其他问题，请看[使用边界](/terms/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/refund/"
+  }
+}

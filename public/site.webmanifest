@@ -1,0 +1,16 @@
+{
+  "name": "cloudflare",
+  "short_name": "cloudflare",
+  "description": "在浏览器定位 Workers 与 D1 用量异常，分开可归属和未归属费用，复核人工止损及已验证的恢复点。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e7ebe4",
+  "theme_color": "#e7ebe4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
