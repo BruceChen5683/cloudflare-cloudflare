@@ -1,0 +1,58 @@
+{
+  "title": "Cloudflare｜检查单来源与责任",
+  "description": "了解 D1 恢复检查单的规则来源、参考判断的局限，以及如何报告问题。",
+  "h1": "检查单来源与责任",
+  "heroText": "这份检查单供有授权的 D1 值班维护者使用，便于同事接续处理误删或异常写入。",
+  "ctas": [
+    {
+      "label": "使用恢复检查单",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "判断怎么得出",
+      "body": "浏览器按事故类型、方案、时区和时间计算参考窗口，再把提示与核验状态写入可复制的交接单。具体见[输入处理说明](/privacy/)。",
+      "items": [
+        {
+          "title": "规则来源",
+          "body": "窗口规则参照 [D1 官方时间点恢复说明](https://developers.cloudflare.com/d1/reference/time-travel/)（2026-12-11 核对）。"
+        },
+        {
+          "title": "结果的局限",
+          "body": "计算依赖设备时钟和你提供的事故时间、候选时间等信息。它读不到实际库状态，不能确认候选点对应的书签是否可用。"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "哪些事不代办",
+      "body": "本站不索取账户凭证，也不替你执行恢复、导入备份或核对业务数据。"
+    },
+    {
+      "id": "operator",
+      "title": "维护与反馈",
+      "body": "本站由站长独立运营，与 Cloudflare 官方无隶属关系。",
+      "items": [
+        {
+          "title": "报告判断问题",
+          "body": "请通过[联系表单](/contact/)写明脱敏后的事故类型、适用方案、时间和时区，并附上实际提示、预期提示及理由。请勿提交凭证或业务数据。"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "检查单来源与责任",
+    "url": "https://site.example/about/",
+    "inLanguage": "zh-CN",
+    "author": {
+      "@type": "Organization",
+      "name": "Cloudflare",
+      "url": "https://site.example/"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "title": "Cloudflare D1 误删数据恢复检查单（免费）",
+  "description": "Cloudflare D1 误删数据后，免费判断是否值得查事故前的恢复点，并记录恢复后的业务核验结果。",
+  "h1": "Cloudflare D1 误删数据恢复检查单",
+  "heroText": "先判断该走哪条恢复路径，再把待办交给下一位同事。检查单免费使用，无需登录。",
+  "ctas": [
+    {
+      "label": "开始恢复判断",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "查看判断依据",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "交接单记录什么",
+      "body": "在浏览器里计算参考窗口，把分支提示和核验状态整理成可复制的交接单。分享前请删去敏感细节，参阅[输入如何处理](/privacy/)。"
+    },
+    {
+      "id": "eligibility",
+      "title": "先判断是否查恢复点",
+      "body": "先确认事故影响的是库内数据，还是整个 D1 数据库。两种情况不能用同一条恢复路径。",
+      "steps": [
+        {
+          "title": "对齐事故时间",
+          "body": "从日志确认首次异常写入的时刻，而不是收到告警的时刻。把事故时间和候选时间换到同一时区核对，候选点应早于事故。"
+        },
+        {
+          "title": "判断候选点",
+          "body": "窗口内的候选点值得查询，超窗的书签不能用于恢复。方案不明、候选点贴近边界或设备时钟不准时，先记为待确认。见[时间点恢复规则](https://developers.cloudflare.com/d1/reference/time-travel/)（2026-12-11 核对）。"
+        },
+        {
+          "title": "排查整库删除",
+          "body": "看不到库时先核对账户和数据库标识，不凭名称相似就认定是同一个库。确认整库已删后，不再查询原库书签。"
+        }
+      ],
+      "table": {
+        "caption": "官方 Time Travel 恢复窗口（按查询时刻向前计算）",
+        "columns": [
+          "适用方案",
+          "参考窗口"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "免费方案",
+              "最近 7 天"
+            ],
+            "status": "working",
+            "recordKey": "d1-window-free",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://developers.cloudflare.com/d1/reference/time-travel/"
+          },
+          {
+            "cells": [
+              "付费方案",
+              "最近 30 天"
+            ],
+            "status": "working",
+            "recordKey": "d1-window-paid",
+            "evidenceRefs": [
+              "ev_002"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://developers.cloudflare.com/d1/reference/time-travel/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "official-verification",
+      "title": "操作与业务核验",
+      "body": "只有授权维护者确认实际恢复点后才执行恢复。命令完成后，以业务数据是否符合预期为准。",
+      "steps": [
+        {
+          "title": "查找书签",
+          "body": "在自己的授权终端按[官方时间点恢复步骤](https://developers.cloudflare.com/d1/reference/time-travel/)查询候选时间对应的书签。执行前复核目标库及影响范围，保留官方操作的交互确认。"
+        },
+        {
+          "title": "有备份时验证新库",
+          "body": "如果原库已删除，先核对已有独立备份的来源、导出时间和覆盖范围。有可用的 SQL 备份才按[官方导入说明](https://developers.cloudflare.com/d1/best-practices/import-export-data/)导入新库（2026-12-11 核对）；没有则记录原因。"
+        },
+        {
+          "title": "对照独立业务基准",
+          "body": "用只读查询核对受影响范围内的行数，再按关键主键抽查记录内容。例如，将订单状态和金额与同期结算记录比对，不能只凭总行数相同就通过。"
+        },
+        {
+          "title": "留下验收状态",
+          "body": "记录恢复后核验是通过、失败还是未核对。核对失败时留下具体差异；未核对时写明缺哪份基准或由谁接手。两种情况都不标为已验收。"
+        }
+      ]
+    },
+    {
+      "id": "other-incidents",
+      "title": "费用与部署问题",
+      "body": "费用异常请看[支出上限](https://developers.cloudflare.com/workers/platform/spend-management/)；程序异常请看[版本回滚](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/)（均于 2026-12-11 核对）。"
+    },
+    {
+      "id": "site-owner",
+      "title": "独立站点",
+      "body": "本站由站长独立运营，与 Cloudflare 官方无隶属关系。"
+    },
+    {
+      "id": "next",
+      "title": "准备交接单",
+      "body": "交班前，留下一条明确的待办。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "事故后的正常写入怎么办？",
+      "answer": "先盘点候选点之后的正常写入。恢复到旧状态之前，和业务负责人确认哪些记录需要保全、怎样补录，再决定是否执行。"
+    },
+    {
+      "question": "当前书签更新就说明有人写入吗？",
+      "answer": "不一定。内部维护也可能推进书签；[官方书签说明](https://developers.cloudflare.com/d1/reference/time-travel/)指出，书签变新不代表数据发生变化（2026-12-11 核对）。"
+    },
+    {
+      "question": "远程核验查询会计入用量吗？",
+      "answer": "会。[D1 官方常见问题](https://developers.cloudflare.com/d1/reference/faq/)说明，远程查询会计入读取或写入用量；只读核验也会产生读取用量（2026-12-11 核对）。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cloudflare",
+        "url": "https://site.example/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "网页浏览器",
+        "inLanguage": "zh-CN",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "事故后的正常写入怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "先盘点候选点之后的正常写入。恢复到旧状态之前，和业务负责人确认哪些记录需要保全、怎样补录，再决定是否执行。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "当前书签更新就说明有人写入吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不一定。内部维护也可能推进书签；官方书签说明指出，书签变新不代表数据发生变化。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "远程核验查询会计入用量吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "会。D1 官方常见问题说明，远程查询会计入读取或写入用量；只读核验也会产生读取用量（2026-12-11 核对）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

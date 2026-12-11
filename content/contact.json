@@ -1,0 +1,29 @@
+{
+  "title": "Cloudflare 检查单：联系站主",
+  "description": "通过表单报告检查单结果偏差，或询问已提交留言的处理方式。",
+  "h1": "联系站主",
+  "heroText": "请用此页表单写给站主。若需要答复，请在留言中留下可回复的方式；本站不承诺固定回复时间。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool-feedback",
+      "title": "反馈检查单结果",
+      "body": "若[误删数据恢复检查单](/)给出的 Time Travel 提示与预期不同，请附上脱敏后的输入、实际提示和你预期的结果。"
+    },
+    {
+      "id": "privacy-requests",
+      "title": "提出隐私请求",
+      "body": "若想查询或删除已发出的留言，请注明大致提交日期和留言主题，方便站主找到记录。发送前可查看[留言如何处理](/privacy/)。"
+    },
+    {
+      "id": "support-scope",
+      "title": "本站无法处理的事项",
+      "body": "本站不受理云账户、账单或整库删除的处置请求。紧急事故请直接走你的账户支持渠道，不要等待本站回信。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://site.example/contact/"
+  }
+}

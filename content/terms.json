@@ -1,0 +1,29 @@
+{
+  "title": "Cloudflare 检查单使用条款",
+  "description": "了解检查单的参考范围、独立运营身份，以及实际恢复和核验的责任。",
+  "h1": "检查单使用条款",
+  "heroText": "本站由站主独立运营，与 Cloudflare 官方无隶属关系，也不代表官方支持。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "reference-only",
+      "title": "结果仅供判断参考",
+      "body": "[D1 误删数据恢复检查单](/)提供时间窗口参考，不确认目标时刻的数据状态，也不执行数据库恢复或程序版本回滚。"
+    },
+    {
+      "id": "operational-responsibility",
+      "title": "实际操作与核验",
+      "body": "请由有权限的人员在账户内确认目标数据库及操作影响，并负责恢复后核验。交接单不能替代账户内的操作记录。"
+    },
+    {
+      "id": "data-handling",
+      "title": "转发前检查内容",
+      "body": "转发交接单前，请确认接收方有权知悉其中的事故信息。本站如何处理输入与留言，见[本地输入与匿名汇总](/privacy/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/terms/"
+  }
+}

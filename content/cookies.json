@@ -1,0 +1,24 @@
+{
+  "title": "Cloudflare 检查单：浏览器网站数据",
+  "description": "了解如何在浏览器中查看或清除本站数据，并区分清除浏览器数据与删除已发送留言。",
+  "h1": "浏览器网站数据",
+  "heroText": "浏览器会按站点管理 Cookie 等网站数据。你可以在浏览器设置中查看本站条目，并自行决定是否清除。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "browser-settings",
+      "title": "清除前保存交接单",
+      "body": "如果[恢复检查单](/)仍有未保存的结果，请先把交接单复制到你的事故记录中，再清理浏览器数据。"
+    },
+    {
+      "id": "sent-messages",
+      "title": "已发送的留言",
+      "body": "清除浏览器中的网站数据不会撤回已发送的表单留言。若要处理已提交的内容，请参阅[本站的隐私说明](/privacy/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://site.example/cookies/"
+  }
+}

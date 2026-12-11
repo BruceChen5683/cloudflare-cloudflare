@@ -1,0 +1,16 @@
+{
+  "name": "Cloudflare",
+  "short_name": "Cloudflare",
+  "description": "在浏览器判断 D1 恢复窗口，找到下一步官方操作，并复制本地核验交接记录。无需登录。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fafcfb",
+  "theme_color": "#fafcfb",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
