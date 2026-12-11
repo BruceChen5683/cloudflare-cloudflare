@@ -17,6 +17,8 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  incidentFile: "选择记录文件", incidentDrop: "拖入 Workers 与 D1 记录", incidentFormat: "UTF-8 逐行 JSON（.jsonl）", incidentPaste: "或填写逐行 JSON", incidentRun: "计算费用与恢复缺口", incidentNeed: "请先添加排查记录", incidentWorking: "正在核对记录", incidentStop: "取消计算", incidentEmpty: "请选择记录文件，或粘贴逐行 JSON。", incidentError: "无法读取记录。请检查文件编码与逐行 JSON 格式。", incidentDone: "本地交接单", incidentExport: "导出交接单", incidentMinute: "分钟", incidentGap: "可能丢失时长", incidentDrill: "演练耗时", incidentData: "实际还原的数据时间", incidentUnknown: "证据不足", incidentEstimate: "估算时间", incidentCoverage: "覆盖产品", incidentLag: "计量延迟", incidentCount: "记录数", incidentAttribution: "可归属费用（美元）", incidentNotice: "实测通知延迟", incidentReading: "已读取", incidentLine: "行", incidentAbsent: "未提供", incidentTime: "起涨时间", incidentChanges: "风险变更", incidentStale: "备份时间", incidentCost: "费用估算不是最终发票上限。",
+
   contactEmail: '回复邮箱（选填）', contactMessage: '留言（最多 2000 字）', contactSend: '发送留言', contactBusy: '正在发送…', contactDone: '留言已保存，站主可在收件箱查看。', contactFailed: '未能确认留言已保存。请检查连接后再试。', contactInvalid: '请检查邮箱格式，并填写不超过 2000 字的留言。', privacyIndex: '本页目录', toolLink: '使用 D1 误删数据恢复检查单',
 
   "incident": "事故类型",

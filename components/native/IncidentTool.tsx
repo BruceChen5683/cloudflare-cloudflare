@@ -1,0 +1,60 @@
+'use client';
+import {useRef,useState,useEffect} from 'react';
+import {Dropzone,PrimaryAction} from '@/components/Layout';
+import type {uiStringsFor} from '@/lib/ui-strings';
+type Entry={resource:string; product?:string;metric?:string; start?:string;cost?:number;delay?:number;gap?:number;duration?:number;backupTime?:string;dataTime?:string;change?:string;time?:string;action?:string;delta?:number;risk?:string};
+type Report={at:string;count:number;groups:{site:string;usage:Entry[];backups:Entry[];changes:Entry[];actions:Entry[];alerts:Entry[]}[]};
+export default function IncidentTool({t}:{t:ReturnType<typeof uiStringsFor>}){
+const [text,setText]=useState(''),[file,setFile]=useState<File|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[over,setOver]=useState(false),[progress,setProgress]=useState(0),[report,setReport]=useState<Report|null>(null);const worker=useRef<Worker|null>(null),picker=useRef<HTMLInputElement>(null),area=useRef<HTMLTextAreaElement>(null),output=useRef<HTMLDivElement>(null);
+useEffect(()=>()=>worker.current?.terminate(),[]);useEffect(()=>{if(report)output.current?.scrollIntoView({block:'nearest'})},[report]);
+function stop(){worker.current?.terminate();worker.current=null;setBusy(false)}function reset(){stop();setReport(null);setError('')}function choose(f:File|null){reset();setFile(f);setText('')}
+function run(){if(busy){stop();return}if(!file&&!text.trim()){setError(t.incidentEmpty);area.current?.focus();return}reset();setBusy(true);setProgress(0);try{const w=new Worker('/tools/incident-review.js');worker.current=w;w.onmessage=({data})=>{if(data.result){setReport(data.result);stop()}else if(data.error){setError(`${t.incidentError} (${data.line} ${t.incidentLine})`);stop()}else if(data.size)setProgress(Math.min(99,Math.round(100*data.bytes/data.size)))};w.onerror=()=>{setError(t.incidentError);stop()};w.postMessage({file,text})}catch{stop();setError(t.incidentError)}}
+function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='incident-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}const mins=(n:number|undefined)=>n==null?t.incidentUnknown:`${n} ${t.incidentMinute}`;
+return <section className="ss-tool incident-tool" id="tool" data-capability="incident-review" data-operation="incident-review" data-tool="incident-review" data-state={busy?'working':report?'result':error?'error':'idle'} aria-label={t.incidentRun}>
+<div onDragOver={e=>{e.preventDefault();setOver(true)}} onDragLeave={()=>setOver(false)} onDrop={e=>{e.preventDefault();setOver(false);choose(e.dataTransfer.files[0]||null)}}>
+<Dropzone over={over} choose={t.incidentFile} file={<input ref={picker} type="file" aria-label={t.incidentFile} data-tool-input="file" accept=".jsonl,.ndjson,.txt" onChange={e=>choose(e.target.files?.[0]||null)}/>}>
+<strong>{file?.name||t.incidentDrop}
+</strong>
+<small>{t.incidentFormat}
+</small>
+</Dropzone>
+</div>
+<label htmlFor="records">{t.incidentPaste}
+</label>
+<textarea rows={3} ref={area} id="records" data-tool-input="records" value={text} onChange={e=>{reset();setText(e.target.value);setFile(null);if(picker.current)picker.current.value=''}}/>{error&&<p role="alert">{error}
+</p>}<PrimaryAction data-tool-run="incident-review" aria-disabled={!file&&!text.trim()} onClick={run}>{busy?t.incidentStop:file||text.trim()?t.incidentRun:t.incidentNeed}
+</PrimaryAction>{busy&&<div role="status">{t.incidentWorking}<progress value={progress} max={100}/>
+</div>}{report&&<div ref={output} className="incident-result" data-tool-output="incident-review" data-state="result">
+<header>
+<h2>{t.incidentDone}
+</h2>
+<button className="ss-secondary" onClick={download}>{t.incidentExport}
+</button>
+</header>
+<p>{t.incidentEstimate}：{report.at}　{t.incidentCount}：{report.count}
+</p>{report.groups.map(g=>
+<article key={g.site}>
+<h3>{g.site==='unassigned'?t.incidentAbsent:g.site}
+</h3>{g.usage.map((r,i)=>
+<p key={i}>{r.product} / {r.resource} / {r.metric}<br/>{t.incidentTime}：{r.start??t.incidentUnknown}<br/>{t.incidentAttribution}：{r.cost==null?t.incidentUnknown:r.cost.toLocaleString('zh-CN',{maximumFractionDigits:8})}　{t.incidentLag}：{mins(r.delay)}
+</p>)}{g.backups.map((r,i)=>
+<div key={i}>
+<strong>{r.resource}
+</strong>
+<p>{t.incidentStale}：{r.backupTime??t.incidentAbsent}<br/>{t.incidentData}：{r.dataTime??t.incidentUnknown}
+</p>
+<p>{t.incidentGap}：<b>{mins(r.gap)}
+</b>　{t.incidentDrill}：<b>{mins(r.duration)}
+</b>
+</p>
+</div>)}{g.alerts.map((r,i)=>
+<p key={i}>{t.incidentNotice}：{mins(r.delay)}
+</p>)}{g.changes.map((r,i)=>
+<p key={i}>{t.incidentChanges}：{r.time}　{r.resource}　{r.change}　{r.risk}
+</p>)}{g.actions.map((r,i)=>
+<p key={i}>{r.time}　{r.action}　{r.metric}：{r.delta??t.incidentUnknown}
+</p>)}
+</article>)}<small>{t.incidentCost}
+</small>
+</div>}
+</section>}

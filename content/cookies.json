@@ -1,29 +1,25 @@
 {
-  "title": "浏览器存储说明｜cloudflare",
-  "description": "了解浏览器站点数据和本地交接单的区别，以及如何清理设备上的记录。",
-  "h1": "浏览器存储说明",
-  "heroText": "在共用设备上排查生产站时，交还设备前请检查浏览器数据和下载目录。",
+  "title": "Cookie 政策 — cloudflare",
+  "description": "cloudflare 的Cookie 政策：数据实践、承诺与联系方式。",
+  "h1": "Cookie 政策",
+  "heroText": "本页说明 cloudflare 的Cookie 政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
   "ctas": [],
   "sections": [
     {
-      "id": "site-data",
-      "title": "管理站点数据",
-      "body": "可在浏览器设置中按站点查看和清除网页保存的数据。清理前，先留好需要移交的排查结果。"
+      "id": "cookies",
+      "title": "Cookie 与追踪",
+      "body": "本站不使用非必要 Cookie，因此无需 Cookie 同意横幅。如未来引入分析或广告 Cookie，将先行更新本政策并按所述机制征求同意。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "downloads",
-      "title": "检查本地文件",
-      "body": "浏览器清除站点数据不会删除已下载的交接单。到保存文件的位置处理副本，并检查是否曾同步到共用目录。"
-    },
-    {
-      "id": "questions",
-      "title": "其他数据问题",
-      "body": "想了解网站如何处理你主动提交的信息，请看[数据处理说明](/privacy/)；如需询问某次访问，可[联系维护者](/contact/)。"
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://site.example/cookies/"
+    "name": "Cookie 政策",
+    "dateModified": "2026-12-11"
   }
 }
