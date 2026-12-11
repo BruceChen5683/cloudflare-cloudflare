@@ -81,3 +81,13 @@ database_id = "b181de47-0199-4486-9c15-79e7ab7c1c69"
 name = "CONTACT_LIMIT"
 namespace_id = "8754291"
 simple = { limit = 5, period = 60 }
+
+[[env.preview.ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "8754292"
+simple = { limit = 120, period = 60 }
+
+[[env.production.ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "8754293"
+simple = { limit = 120, period = 60 }

@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "mapping",
+    "resource": "drill-db",
+    "site": "本地演练站"
+  },
+  {
+    "kind": "backup",
+    "resource": "drill-db",
+    "backupTime": "2026-12-11T23:09:46.522Z",
+    "dataTime": "2026-12-11T23:09:46.513Z",
+    "incidentTime": "2026-12-11T23:09:46.522Z",
+    "drillStart": "2026-12-11T23:09:46.522Z",
+    "drillEnd": "2026-12-11T23:09:46.523Z",
+    "checksum": "passed",
+    "samplePassed": true,
+    "asOf": "2026-12-11T23:09:46.523Z",
+    "maxAgeMinutes": 1440
+  }
+]

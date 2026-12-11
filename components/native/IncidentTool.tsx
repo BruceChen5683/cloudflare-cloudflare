@@ -1,12 +1,13 @@
 'use client';
 import {useRef,useState,useEffect} from 'react';
+import example from '@/lib/drill-example.json';
 import {Dropzone,PrimaryAction} from '@/components/Layout';
 import type {uiStringsFor} from '@/lib/ui-strings';
-type Entry={resource:string; product?:string;metric?:string; start?:string;cost?:number;delay?:number;gap?:number;duration?:number;backupTime?:string;dataTime?:string;change?:string;time?:string;action?:string;delta?:number;risk?:string};
+type Entry={resource:string; product?:string;metric?:string; first?:string;last?:string;dataThrough?:string;age?:number;stale?:boolean;offset?:number;unitName?:string;start?:string;cost?:number;delay?:number;gap?:number;duration?:number;backupTime?:string;dataTime?:string;change?:string;time?:string;action?:string;delta?:number;risk?:string};
 type Report={at:string;count:number;groups:{site:string;usage:Entry[];backups:Entry[];changes:Entry[];actions:Entry[];alerts:Entry[]}[]};
 export default function IncidentTool({t}:{t:ReturnType<typeof uiStringsFor>}){
 const [text,setText]=useState(''),[file,setFile]=useState<File|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[over,setOver]=useState(false),[progress,setProgress]=useState(0),[report,setReport]=useState<Report|null>(null);const worker=useRef<Worker|null>(null),picker=useRef<HTMLInputElement>(null),area=useRef<HTMLTextAreaElement>(null),output=useRef<HTMLDivElement>(null);
-useEffect(()=>()=>worker.current?.terminate(),[]);useEffect(()=>{if(report)output.current?.scrollIntoView({block:'nearest'})},[report]);
+useEffect(()=>()=>worker.current?.terminate(),[]);useEffect(()=>{if(report&&output.current&&output.current.getBoundingClientRect().top>window.innerHeight-120)output.current.scrollIntoView({block:'start'})},[report]);
 function stop(){worker.current?.terminate();worker.current=null;setBusy(false)}function reset(){stop();setReport(null);setError('')}function choose(f:File|null){reset();setFile(f);if(f)setText('')}
 function run(){if(busy){stop();return}if(!file&&!text.trim()){setError(t.incidentEmpty);area.current?.focus();return}reset();setBusy(true);setProgress(0);try{const w=new Worker('/tools/incident-review.js');worker.current=w;w.onmessage=({data})=>{if(data.result){setReport(data.result);stop()}else if(data.error){setError(`${t.incidentError} (${data.line} ${t.incidentLine})`);stop()}else if(data.size)setProgress(Math.min(99,Math.round(100*data.bytes/data.size)))};w.onerror=()=>{setError(t.incidentError);stop()};w.postMessage({file,text})}catch{stop();setError(t.incidentError)}}
 function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='incident-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}const mins=(n:number|undefined)=>n==null?t.incidentUnknown:`${n} ${t.incidentMinute}`;
@@ -19,9 +20,9 @@ return <section className="ss-tool incident-tool" id="tool" data-capability="inc
 </small>
 </Dropzone>
 </div>
-<label htmlFor="records">{t.incidentPaste}
-</label>
-<textarea rows={3} ref={area} id="records" data-tool-input="records" value={text} onChange={e=>{reset();setText(e.target.value);setFile(null);if(picker.current)picker.current.value=''}}/>{error&&<p role="alert">{error}
+<div className="paste-heading"><label htmlFor="records">{t.incidentPaste}
+</label><button type="button" className="incident-example" onClick={()=>{reset();setFile(null);if(picker.current)picker.current.value='';setText(example.map(r=>JSON.stringify(r)).join('\n'));area.current?.focus()}}>{t.incidentExample}</button></div>
+{text===example.map(r=>JSON.stringify(r)).join('\n')&&<small>{t.incidentExampleCredit}</small>}<textarea rows={3} ref={area} id="records" data-tool-input="records" value={text} onChange={e=>{reset();setText(e.target.value);setFile(null);if(picker.current)picker.current.value=''}}/>{error&&<p role="alert">{error}
 </p>}<PrimaryAction data-jtbd-action="incident-review" data-tool-run="incident-review" aria-disabled={!file&&!text.trim()} onClick={run}>{busy?t.incidentStop:file||text.trim()?t.incidentRun:t.incidentNeed}
 </PrimaryAction>{busy&&<div role="status">{t.incidentWorking}<progress value={progress} max={100}/>
 </div>}{report&&<div ref={output} className="incident-result" data-tool-output="incident-review" data-state="result">
@@ -34,14 +35,14 @@ return <section className="ss-tool incident-tool" id="tool" data-capability="inc
 <p>{t.incidentEstimate}：{report.at}　{t.incidentCount}：{report.count}
 </p>{report.groups.map(g=>
 <article key={g.site}>
-<h3>{g.site==='unassigned'?t.incidentAbsent:g.site}
+<h3>{g.site==='unassigned'?t.incidentAbsent:g.site==='shared'?t.incidentShared:g.site}
 </h3>{g.usage.map((r,i)=>
-<p key={i}>{r.product} / {r.resource} / {r.metric}<br/>{t.incidentTime}：{r.start??t.incidentUnknown}<br/>{t.incidentAttribution}：{r.cost==null?t.incidentUnknown:r.cost.toLocaleString('zh-CN',{maximumFractionDigits:8})}　{t.incidentLag}：{mins(r.delay)}
+<p key={i}>{r.product} / {r.resource} / {r.metric}<br/>{t.incidentTime}：{r.start??t.incidentUnknown}<br/>{t.incidentDelta}：{r.delta??t.incidentUnknown} {r.unitName}<br/>{t.incidentRange}：{r.first} — {r.last}<br/>{t.incidentThrough}：{r.dataThrough??t.incidentUnknown}<br/>{t.incidentAttribution}：{r.cost==null?t.incidentUnknown:new Intl.NumberFormat('zh-CN',{style:'currency',currency:'USD',maximumFractionDigits:8}).format(r.cost)}　{t.incidentLag}：{mins(r.delay)}
 </p>)}{g.backups.map((r,i)=>
 <div key={i}>
 <strong>{r.resource}
 </strong>
-<p>{t.incidentStale}：{r.backupTime??t.incidentAbsent}<br/>{t.incidentData}：{r.dataTime??t.incidentUnknown}
+<p>{r.stale==null?t.incidentNoAge:r.stale?t.incidentOverdue:t.incidentFresh}　{t.incidentAge}：{mins(r.age)}<br/>{t.incidentStale}：{r.backupTime??t.incidentAbsent}<br/>{t.incidentData}：{r.dataTime??t.incidentUnknown}
 </p>
 <p>{t.incidentGap}：<b>{mins(r.gap)}
 </b>　{t.incidentDrill}：<b>{mins(r.duration)}
@@ -50,7 +51,7 @@ return <section className="ss-tool incident-tool" id="tool" data-capability="inc
 </div>)}{g.alerts.map((r,i)=>
 <p key={i}>{t.incidentNotice}：{mins(r.delay)}
 </p>)}{g.changes.map((r,i)=>
-<p key={i}>{t.incidentChanges}：{r.time}　{r.resource}　{r.change}　{r.risk}
+<p key={i}>{t.incidentChanges}：{r.time}　{r.resource}　{r.change}　{r.risk}{r.offset!=null&&<>　{t.incidentOffset}：{mins(r.offset)}</>}
 </p>)}{g.actions.map((r,i)=>
 <p key={i}>{r.time}　{r.action}　{r.metric}：{r.delta??t.incidentUnknown}
 </p>)}
