@@ -61,3 +61,23 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-3283b7f4-0de-cloudflare-clou.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "site-3283b7f4-contact-preview"
+database_id = "1c78b66f-f3e8-4f9c-9fa5-e5e848b0d930"
+
+[[env.preview.ratelimits]]
+name = "CONTACT_LIMIT"
+namespace_id = "8754290"
+simple = { limit = 5, period = 60 }
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "site-3283b7f4-contact-production"
+database_id = "b181de47-0199-4486-9c15-79e7ab7c1c69"
+
+[[env.production.ratelimits]]
+name = "CONTACT_LIMIT"
+namespace_id = "8754291"
+simple = { limit = 5, period = 60 }
