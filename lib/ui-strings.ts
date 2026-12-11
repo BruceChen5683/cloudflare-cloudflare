@@ -17,7 +17,7 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  incidentExample: '载入本地还原演练示例', incidentExampleCredit: '本站实测：本地 SQLite 备份还原，已核对校验值与样本；非生产站记录。',
+  incidentExampleLicence: '示例记录按 CC0 1.0 开放，可商用、改编。', incidentExample: '载入本地还原演练示例', incidentExampleCredit: '本站实测：本地 SQLite 备份还原，已核对校验值与样本；非生产站记录。',
   incidentShared: '共享资源', incidentRange: '覆盖窗口', incidentThrough: '数据截至', incidentOverdue: '备份已超龄', incidentFresh: '备份在时限内', incidentNoAge: '未核对备份时限', incidentAge: '副本年龄', incidentOffset: '与起涨相距', incidentDelta: '最大用量增量', incidentReview: '站点排查结果', incidentFilesLocal: '记录仅在此浏览器中处理。',
   incidentFile: "选择记录文件", incidentDrop: "拖入 Workers 与 D1 记录", incidentFormat: "UTF-8 逐行 JSON（.jsonl）", incidentPaste: "或填写逐行 JSON", incidentRun: "计算费用与恢复缺口", incidentNeed: "请先添加排查记录", incidentWorking: "正在核对记录", incidentStop: "取消计算", incidentEmpty: "请选择记录文件，或粘贴逐行 JSON。", incidentError: "无法读取记录。请检查文件编码与逐行 JSON 格式。", incidentDone: "本地交接单", incidentExport: "导出交接单", incidentMinute: "分钟", incidentGap: "可能丢失时长", incidentDrill: "演练耗时", incidentData: "实际还原的数据时间", incidentUnknown: "证据不足", incidentEstimate: "估算时间", incidentCoverage: "覆盖产品", incidentLag: "计量延迟", incidentCount: "记录数", incidentAttribution: "可归属费用（美元）", incidentNotice: "实测通知延迟", incidentReading: "已读取", incidentLine: "行", incidentAbsent: "未提供", incidentTime: "起涨时间", incidentChanges: "风险变更", incidentStale: "备份时间", incidentCost: "费用估算不是最终发票上限。",
 
