@@ -6,453 +6,248 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Cloudflare D1 误删数据恢复检查单（免费）",
-    "description": "Cloudflare D1 误删数据后，免费判断是否值得查事故前的恢复点，并记录恢复后的业务核验结果。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "恢复检查单",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "4d67436492970a9f2c2d92060e2a549cf4dbb0e79df43ba5a8c0b87229d6ee53",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:b9dbea36d44e0d9f51ee00d64e2518a3c85b03c55c35f4009646479f0dfa88e3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "Cloudflare｜检查单来源与责任",
-    "description": "了解 D1 恢复检查单的规则来源、参考判断的局限，以及如何报告问题。",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "检查单来源与责任",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7516a0e628e87673daf6175bb2333940094214ab3c29706473bc8ab3fba3826e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:1b221e98f40b6922b0a866ec1e2df5fd286e3ceaf58f7bb09c251b30f908f10a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Cloudflare 检查单隐私说明：本地输入与匿名汇总",
-    "description": "了解检查单如何在浏览器内处理事故信息，以及主动发送留言时会提供哪些内容。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "本地输入与匿名汇总",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9e1111aaa3fc7e1b2e8352346a7764d773357ba1fb1f6d37a32e044f3a6f8309",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:641118ce07ec8369369d01a7fde9bf5cc68b954f8c95cd7dbf663b39432225ec",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Cloudflare 检查单：联系站主",
-    "description": "通过表单报告检查单结果偏差，或询问已提交留言的处理方式。",
-    "index": false,
-    "canonical": "/https://site.example/contact/",
-    "navLabel": "Cloudflare 检查单：联系站主",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1ced88e28b3cf1e9eeed2d80a50c7220f8b0b2ba0ed57d141c632ea5a4b11979",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:22542edfbebc43d9b064e8505408771465fa70f8af616b8b122b543aa5058082",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Cloudflare 检查单使用条款",
-    "description": "了解检查单的参考范围、独立运营身份，以及实际恢复和核验的责任。",
-    "index": false,
-    "canonical": "/https://site.example/terms/",
-    "navLabel": "Cloudflare 检查单使用条款",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5c08aa5c4de4277bd38c327cc35462df596d82ce0fc977e3555e5985336f2ae9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:020fc26ac998a22f47f6e5284a365c4d7d1bdf31c09f8c71394359087e45bebe",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cloudflare 检查单：浏览器网站数据",
-    "description": "了解如何在浏览器中查看或清除本站数据，并区分清除浏览器数据与删除已发送留言。",
-    "index": false,
-    "canonical": "/https://site.example/cookies/",
-    "navLabel": "Cloudflare 检查单：浏览器网站数据",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "38d2f5ac145a908c890452d0737d3a09a4ca3a8164f74c1033d243dc256e0a61",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0410ea625b9c6a54a3da22818bd38556e3888125ecbc7b1ba71dde97a6bdb5de",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Cloudflare D1 误删数据恢复检查单（免费）",
+      "description": "Cloudflare D1 误删数据后，免费判断是否值得查事故前的恢复点，并记录恢复后的业务核验结果。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "恢复检查单",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4d67436492970a9f2c2d92060e2a549cf4dbb0e79df43ba5a8c0b87229d6ee53",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:b9dbea36d44e0d9f51ee00d64e2518a3c85b03c55c35f4009646479f0dfa88e3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "Cloudflare｜检查单来源与责任",
+      "description": "了解 D1 恢复检查单的规则来源、参考判断的局限，以及如何报告问题。",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "检查单来源与责任",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7516a0e628e87673daf6175bb2333940094214ab3c29706473bc8ab3fba3826e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1b221e98f40b6922b0a866ec1e2df5fd286e3ceaf58f7bb09c251b30f908f10a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Cloudflare 检查单隐私说明：本地输入与匿名汇总",
+      "description": "了解检查单如何在浏览器内处理事故信息，以及主动发送留言时会提供哪些内容。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "本地输入与匿名汇总",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9e1111aaa3fc7e1b2e8352346a7764d773357ba1fb1f6d37a32e044f3a6f8309",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:641118ce07ec8369369d01a7fde9bf5cc68b954f8c95cd7dbf663b39432225ec",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Cloudflare 检查单：联系站主",
+      "description": "通过表单报告检查单结果偏差，或询问已提交留言的处理方式。",
+      "index": false,
+      "canonical": "/https://site.example/contact/",
+      "navLabel": "Cloudflare 检查单：联系站主",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1ced88e28b3cf1e9eeed2d80a50c7220f8b0b2ba0ed57d141c632ea5a4b11979",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:22542edfbebc43d9b064e8505408771465fa70f8af616b8b122b543aa5058082",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Cloudflare 检查单使用条款",
+      "description": "了解检查单的参考范围、独立运营身份，以及实际恢复和核验的责任。",
+      "index": false,
+      "canonical": "/https://site.example/terms/",
+      "navLabel": "Cloudflare 检查单使用条款",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5c08aa5c4de4277bd38c327cc35462df596d82ce0fc977e3555e5985336f2ae9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:020fc26ac998a22f47f6e5284a365c4d7d1bdf31c09f8c71394359087e45bebe",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cloudflare 检查单：浏览器网站数据",
+      "description": "了解如何在浏览器中查看或清除本站数据，并区分清除浏览器数据与删除已发送留言。",
+      "index": false,
+      "canonical": "/https://site.example/cookies/",
+      "navLabel": "Cloudflare 检查单：浏览器网站数据",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "38d2f5ac145a908c890452d0737d3a09a4ca3a8164f74c1033d243dc256e0a61",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0410ea625b9c6a54a3da22818bd38556e3888125ecbc7b1ba71dde97a6bdb5de",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "恢复检查单",
-    "href": "/"
-  }
-],
+    {
+      "label": "恢复检查单",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#fafcfb",
-  "surface": "#c2e6d4",
-  "text": "#152e27",
-  "accent": "#005845",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "radiusFamily": "外八内五的短圆角",
-  "buttonGeometry": "平直长键，文字居中",
-  "surfaceTreatment": "浅绿工作区，白底可编辑输出",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [],
-  "typeScale": 1.32,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#fafcfb",
     "surface": "#c2e6d4",
     "text": "#152e27",
     "accent": "#005845",
-    "secondary": "#57766b",
-    "gradient": {
-      "angle": 165,
-      "from": "#dce8e5",
-      "to": "#afcbc4"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "radiusFamily": "外八内五的短圆角",
+    "buttonGeometry": "平直长键，文字居中",
+    "surfaceTreatment": "浅绿工作区，白底可编辑输出",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [],
+    "typeScale": 1.32,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#fafcfb",
+      "surface": "#c2e6d4",
+      "text": "#152e27",
+      "accent": "#005845",
+      "secondary": "#57766b",
+      "gradient": {
+        "angle": 165,
+        "from": "#dce8e5",
+        "to": "#afcbc4"
+      },
+      "font": "'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "headingFont": "'PingFang SC', 'Microsoft YaHei', sans-serif"
     },
-    "font": "'PingFang SC', 'Microsoft YaHei', sans-serif",
-    "headingFont": "'PingFang SC', 'Microsoft YaHei', sans-serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "双时刻交班面",
-  "customDialect": {
-    "space": {
-      "related": 0.85,
-      "group": 1,
-      "section": 1.15
-    },
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.6,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "候选时间不是恢复凭据",
-    "lede": "先判断该走哪条恢复路径，再把待办交给下一位同事。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "variantDefaults": {},
+    "aestheticDirection": "双时刻交班面",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "双时刻并读，判定后展开交班记录",
-            "capability": "d1-window"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "source": "tool"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "steps",
-            "source": "eligibility",
-            "span": 7
-          },
-          {
-            "type": "table",
-            "source": "eligibility",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "official-verification"
-      },
-      {
-        "type": "prose",
-        "source": "other-incidents"
-      },
-      {
-        "type": "prose",
-        "source": "site-owner"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "next"
-      },
-      {
-        "type": "footer"
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.6,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "method"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "候选时间不是恢复凭据",
+      "lede": "先判断该走哪条恢复路径，再把待办交给下一位同事。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "真实留言表单与发送状态",
-          "label": "联系站主"
-        },
-        {
-          "type": "prose",
-          "source": "tool-feedback"
-        },
-        {
-          "type": "prose",
-          "source": "privacy-requests"
-        },
-        {
-          "type": "prose",
-          "source": "support-scope"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "aggregate"
-        },
-        {
-          "type": "prose",
-          "source": "messages"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "reference-only"
-        },
-        {
-          "type": "prose",
-          "source": "operational-responsibility"
-        },
-        {
-          "type": "prose",
-          "source": "data-handling"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "browser-settings"
-        },
-        {
-          "type": "prose",
-          "source": "sent-messages"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -515,259 +310,475 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实留言表单与发送状态",
+            "label": "联系站主"
+          },
+          {
+            "type": "prose",
+            "source": "tool-feedback"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "prose",
+            "source": "support-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "aggregate"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "reference-only"
+          },
+          {
+            "type": "prose",
+            "source": "operational-responsibility"
+          },
+          {
+            "type": "prose",
+            "source": "data-handling"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "browser-settings"
+          },
+          {
+            "type": "prose",
+            "source": "sent-messages"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "双时刻并读，判定后展开交班记录",
+                "capability": "d1-window"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "tool"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "eligibility",
+                "span": 7
+              },
+              {
+                "type": "table",
+                "source": "eligibility",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "official-verification"
+          },
+          {
+            "type": "prose",
+            "source": "other-incidents"
+          },
+          {
+            "type": "prose",
+            "source": "site-owner"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "next"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "d1-window",
-    "title": "计算参考窗口",
-    "jtbd": "根据访客输入的 D1 事故类型、方案、时区、事故时间、候选恢复时间及核验状态，在浏览器计算参考窗口并输出分支提示与可复制的本地交接单。",
-    "inputs": [
-      {
-        "id": "incident",
-        "kind": "select",
-        "label": "事故类型",
-        "required": true,
-        "options": [
-          {
-            "value": "rows",
-            "label": "误删或恶意删除表、记录"
-          },
-          {
-            "value": "deleted",
-            "label": "整个 D1 数据库被删除"
-          },
-          {
-            "value": "unknown",
-            "label": "尚未确定删除范围"
-          }
-        ]
+    {
+      "id": "d1-window",
+      "title": "计算参考窗口",
+      "jtbd": "根据访客输入的 D1 事故类型、方案、时区、事故时间、候选恢复时间及核验状态，在浏览器计算参考窗口并输出分支提示与可复制的本地交接单。",
+      "inputs": [
+        {
+          "id": "incident",
+          "kind": "select",
+          "label": "事故类型",
+          "required": true,
+          "options": [
+            {
+              "value": "rows",
+              "label": "误删或恶意删除表、记录"
+            },
+            {
+              "value": "deleted",
+              "label": "整个 D1 数据库被删除"
+            },
+            {
+              "value": "unknown",
+              "label": "尚未确定删除范围"
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "kind": "select",
+          "label": "适用方案",
+          "options": [
+            {
+              "value": "free",
+              "label": "免费方案（7 天）"
+            },
+            {
+              "value": "paid",
+              "label": "付费方案（30 天）"
+            },
+            {
+              "value": "unknown",
+              "label": "尚未核实"
+            }
+          ]
+        },
+        {
+          "id": "zone",
+          "kind": "text",
+          "label": "时区"
+        },
+        {
+          "id": "time",
+          "kind": "text",
+          "label": "事故时间"
+        },
+        {
+          "id": "candidate",
+          "kind": "text",
+          "label": "候选恢复时间"
+        },
+        {
+          "id": "verified",
+          "kind": "select",
+          "label": "核验状态",
+          "options": [
+            {
+              "value": "pending",
+              "label": "尚未核验"
+            },
+            {
+              "value": "pass",
+              "label": "已核验候选状态符合预期"
+            },
+            {
+              "value": "fail",
+              "label": "核验未通过"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "本地交接单",
+        "description": "分支提示和官方下一步；计算时刻、输入时区与两个时间、窗口天数、缺项、维护者复核及原因的可编辑文本。"
       },
-      {
-        "id": "plan",
-        "kind": "select",
-        "label": "适用方案",
-        "options": [
-          {
-            "value": "free",
-            "label": "免费方案（7 天）"
+      "acceptance": [
+        {
+          "id": "past-window",
+          "given": {
+            "incident": "rows",
+            "plan": "free",
+            "zone": "UTC+08:00",
+            "time": "2020-04-21 10:00",
+            "candidate": "2020-04-21 09:55",
+            "verified": "pending"
           },
-          {
-            "value": "paid",
-            "label": "付费方案（30 天）"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "窗口之外"
+            },
+            {
+              "kind": "contains",
+              "value": "7 天"
+            },
+            {
+              "kind": "contains",
+              "value": "尚未核验"
+            }
+          ]
+        },
+        {
+          "id": "new-target",
+          "given": {
+            "incident": "deleted",
+            "plan": "paid",
+            "verified": "fail"
           },
-          {
-            "value": "unknown",
-            "label": "尚未核实"
-          }
-        ]
-      },
-      {
-        "id": "zone",
-        "kind": "text",
-        "label": "时区"
-      },
-      {
-        "id": "time",
-        "kind": "text",
-        "label": "事故时间"
-      },
-      {
-        "id": "candidate",
-        "kind": "text",
-        "label": "候选恢复时间"
-      },
-      {
-        "id": "verified",
-        "kind": "select",
-        "label": "核验状态",
-        "options": [
-          {
-            "value": "pending",
-            "label": "尚未核验"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "独立备份"
+            },
+            {
+              "kind": "contains",
+              "value": "核验未通过"
+            },
+            {
+              "kind": "not-contains",
+              "value": "维护者已核对"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "given": {
+            "incident": "rows",
+            "plan": "paid",
+            "zone": "UTC",
+            "time": "2026-01-08 16:50",
+            "candidate": "2026-01-08 17:00",
+            "verified": "pending"
           },
-          {
-            "value": "pass",
-            "label": "已核验候选状态符合预期"
-          },
-          {
-            "value": "fail",
-            "label": "核验未通过"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "待确认"
+            },
+            {
+              "kind": "contains",
+              "value": "候选时间应早于事故"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "当前页内存计算，主动复制，不进入网址或网络。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "根据访客输入的 D1 事故类型、方案、时区、事故时间、候选恢复时间及核验状态，在浏览器计算参考窗口并输出分支提示与可复制的本地交接单。"
     ],
-    "output": {
-      "label": "本地交接单",
-      "description": "分支提示和官方下一步；计算时刻、输入时区与两个时间、窗口天数、缺项、维护者复核及原因的可编辑文本。"
-    },
-    "acceptance": [
-      {
-        "id": "past-window",
-        "given": {
-          "incident": "rows",
-          "plan": "free",
-          "zone": "UTC+08:00",
-          "time": "2020-04-21 10:00",
-          "candidate": "2020-04-21 09:55",
-          "verified": "pending"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "窗口之外"
-          },
-          {
-            "kind": "contains",
-            "value": "7 天"
-          },
-          {
-            "kind": "contains",
-            "value": "尚未核验"
-          }
-        ]
-      },
-      {
-        "id": "new-target",
-        "given": {
-          "incident": "deleted",
-          "plan": "paid",
-          "verified": "fail"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "独立备份"
-          },
-          {
-            "kind": "contains",
-            "value": "核验未通过"
-          },
-          {
-            "kind": "not-contains",
-            "value": "维护者已核对"
-          }
-        ]
-      },
-      {
-        "id": "order",
-        "given": {
-          "incident": "rows",
-          "plan": "paid",
-          "zone": "UTC",
-          "time": "2026-01-08 16:50",
-          "candidate": "2026-01-08 17:00",
-          "verified": "pending"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "待确认"
-          },
-          {
-            "kind": "contains",
-            "value": "候选时间应早于事故"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "当前页内存计算，主动复制，不进入网址或网络。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["根据访客输入的 D1 事故类型、方案、时区、事故时间、候选恢复时间及核验状态，在浏览器计算参考窗口并输出分支提示与可复制的本地交接单。"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1421d450bf4445cf1bab2cb04835d67c2e621d9dd939ad05676b7828661d6eef",
   "assetPlan": [
-  {
-    "path": "/images/entities/d1-window-free.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "d1-window-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/d1-window-paid.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "d1-window-paid",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/d1-window-free.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "d1-window-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/d1-window-paid.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "d1-window-paid",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#fafcfb;--surface:#c2e6d4;--text:#152e27;--accent:#005845;--on-accent:#fff;--line:#57766b;--radius:8px}body{background:var(--background);color:var(--text);font-family:'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.8}h1,h2,h3{text-wrap:balance;font-weight:650}p{overflow-wrap:anywhere;text-wrap:pretty}.ss-tool{background:var(--surface);border-radius:var(--radius)}input,select,textarea{border:2px solid var(--line);border-radius:5px;background:#fff;color:var(--text);font:inherit;font-variant-numeric:tabular-nums}input:hover,select:hover,textarea:hover{border-color:#003f31}input:active,select:active,textarea:active{background:#e4f6ed;border-color:#003f31}.ss-primary{background:var(--accent);color:#fff;border-radius:5px}.ss-primary:hover{background:#034434}.ss-primary:active,.ss-secondary:active{background:#002d22;color:white;transform:translateY(2px)}.ss-primary[aria-disabled=true],button:disabled{background:#52786a;color:white}.ss-secondary{border:2px solid #477061;color:#154535;background:white}.ss-secondary:hover{background:#d9ecdf}.ss-secondary:hover:active{background:#002d22;color:white}:focus-visible{outline:3px solid #004b37;outline-offset:3px}[data-state=result] [data-tool-output],[data-state=success] [data-tool-output]{animation:arrival 180ms ease-out}@keyframes arrival{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){[data-tool-output]{animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "d1-window"
-  ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
+    "executableCapabilityIds": [
+      "d1-window"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
   "fontLinks": [],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "恢复检查单",
-    "links": [
-      {
-        "label": "恢复检查单",
-        "href": "/"
-      },
-      {
-        "label": "检查单来源与责任",
-        "href": "/about/"
-      },
-      {
-        "label": "联系站主",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "使用说明",
-    "links": [
-      {
-        "label": "本地输入与匿名汇总",
-        "href": "/privacy/"
-      },
-      {
-        "label": "检查单使用条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "浏览器网站数据",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "恢复检查单",
+      "links": [
+        {
+          "label": "恢复检查单",
+          "href": "/"
+        },
+        {
+          "label": "检查单来源与责任",
+          "href": "/about/"
+        },
+        {
+          "label": "联系站主",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "使用说明",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "本站由站长独立运营，与 Cloudflare 官方无隶属关系。"
 }

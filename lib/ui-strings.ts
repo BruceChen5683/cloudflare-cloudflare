@@ -17,6 +17,8 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  contactEmail: '回复邮箱（选填）', contactMessage: '留言（最多 2000 字）', contactSend: '发送留言', contactBusy: '正在发送…', contactDone: '留言已保存，站主可在收件箱查看。', contactFailed: '未能确认留言已保存。请检查连接后再试。', contactInvalid: '请检查邮箱格式，并填写不超过 2000 字的留言。', privacyIndex: '本页目录', toolLink: '使用 D1 误删数据恢复检查单',
+
   "incident": "事故类型",
   "rows": "误删或恶意删除表、记录",
   "deleted": "整个 D1 数据库被删除",
