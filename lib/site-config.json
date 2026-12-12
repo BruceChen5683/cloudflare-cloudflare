@@ -6,572 +6,305 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "哪个 Cloudflare 站点正在异常花钱？免费排查｜cloudflare",
-    "description": "免费排查 Workers 与 D1 异常。核对按站费用、人工止损前后变化，以及上次演练实际恢复到的数据时间。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "站点异常排查",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "ff0c64a06e9a180d54bdb3a9ac2e302600275443a0ae8c7e8d9545d8d9a38310",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:0aa57eb3476e205942c81be00e1d236f3aa37e188ecfe52ba182b45fcb29d71d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "项目与来源｜cloudflare",
-    "description": "了解这个面向多站运维团队的独立项目、排查结果的计算方法和下一步验证计划。",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "项目与来源",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2f3f4b416f85867be9fd7a8343c516ddabded30df89691b69860081fd2820908",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5d18edc0003fb2f58dc61119ff25ffbe6eb4c155a231b5b5697de9ee7f8bb3c0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系维护者｜cloudflare",
-    "description": "通过站内表单反馈用量排查结果、值班需求、服务费用或隐私问题。",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "联系维护者",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b53bdc73fb0eed702d3ea1b8cafff1b9c4e98d11bcc571496747553937b64db9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:62f61c37f86a0c07ecc67c76d56dc28a48828bac266a6b5fc2d580025f2a6467",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "服务与费用｜cloudflare",
-    "description": "面向代管多个生产站的团队，对比本地排查和团队复核。",
-    "index": false,
-    "canonical": "/pricing/",
-    "navLabel": "试点服务与费用",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:6241017a1ef6bf82f49a368bcfc36f23055fc1733bad5889135b82532e926b9c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "数据处理说明｜cloudflare",
-    "description": "区分浏览器中的运维记录、主动提交的留言，以及拟议备份流程中的权限和记录边界。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "数据处理说明",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2d6ee4ecbad0cc39d9b2bfaa29438d3bb65706a1273bbdd4f24e45986572c050",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d20c0ffa7bfc18f3467d1fc93d945b8b384adbf78e06b3f9b9f094fda3794459",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "使用边界｜cloudflare",
-    "description": "了解运维记录的使用授权、费用估算与恢复结果的限制，以及生产变更由谁决定。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "使用边界",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "54e6ea17c53592c7849081ea1bfc7f1377ac276697d22cb1afa9c7acdc5e4f43",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5dc16d3f0710eee6abb447f86061d878764609db30d144a5f0373e85fb8bc1fd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "浏览器存储说明｜cloudflare",
-    "description": "了解浏览器站点数据和本地交接单的区别，以及如何清理设备上的记录。",
-    "index": false,
-    "canonical": "/https://site.example/cookies/",
-    "navLabel": "浏览器存储说明｜cloudflare",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d90ff42005d6f772f39ea18debe51fc926481a1953c4e083b471f187e1f9aa87",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fce844dcabd57b7d5ffdee669a3c0e0cb0bb4a6e1fd26afc09224f0c15d5b468",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "退款说明｜cloudflare",
-    "description": "区分本网站服务费用和 Cloudflare 账单，了解如何核对收费并提出退款请求。",
-    "index": false,
-    "canonical": "/https://site.example/refund/",
-    "navLabel": "退款说明｜cloudflare",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ec1b05abf203ec6ecbf9b890f65f5199853c042a537548ac106fae76fb9af77e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:802eb4bab6ccce0617cb2530b8107737246238392c543b44b414985dfdebf570",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "哪个 Cloudflare 站点正在异常花钱？免费排查｜cloudflare",
+      "description": "免费排查 Workers 与 D1 异常。核对按站费用、人工止损前后变化，以及上次演练实际恢复到的数据时间。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "站点异常排查",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ff0c64a06e9a180d54bdb3a9ac2e302600275443a0ae8c7e8d9545d8d9a38310",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:0aa57eb3476e205942c81be00e1d236f3aa37e188ecfe52ba182b45fcb29d71d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "项目与来源｜cloudflare",
+      "description": "了解这个面向多站运维团队的独立项目、排查结果的计算方法和下一步验证计划。",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "项目与来源",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2f3f4b416f85867be9fd7a8343c516ddabded30df89691b69860081fd2820908",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5d18edc0003fb2f58dc61119ff25ffbe6eb4c155a231b5b5697de9ee7f8bb3c0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系维护者｜cloudflare",
+      "description": "通过站内表单反馈用量排查结果、值班需求、服务费用或隐私问题。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系维护者",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b53bdc73fb0eed702d3ea1b8cafff1b9c4e98d11bcc571496747553937b64db9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:62f61c37f86a0c07ecc67c76d56dc28a48828bac266a6b5fc2d580025f2a6467",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "服务与费用｜cloudflare",
+      "description": "面向代管多个生产站的团队，对比本地排查和团队复核。",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "试点服务与费用",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:6241017a1ef6bf82f49a368bcfc36f23055fc1733bad5889135b82532e926b9c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "数据处理说明｜cloudflare",
+      "description": "区分浏览器中的运维记录、主动提交的留言，以及拟议备份流程中的权限和记录边界。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "数据处理说明",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2d6ee4ecbad0cc39d9b2bfaa29438d3bb65706a1273bbdd4f24e45986572c050",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d20c0ffa7bfc18f3467d1fc93d945b8b384adbf78e06b3f9b9f094fda3794459",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "使用边界｜cloudflare",
+      "description": "了解运维记录的使用授权、费用估算与恢复结果的限制，以及生产变更由谁决定。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "使用边界",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "54e6ea17c53592c7849081ea1bfc7f1377ac276697d22cb1afa9c7acdc5e4f43",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5dc16d3f0710eee6abb447f86061d878764609db30d144a5f0373e85fb8bc1fd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "浏览器存储说明｜cloudflare",
+      "description": "了解浏览器站点数据和本地交接单的区别，以及如何清理设备上的记录。",
+      "index": false,
+      "canonical": "/https://site.example/cookies/",
+      "navLabel": "浏览器存储说明｜cloudflare",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d90ff42005d6f772f39ea18debe51fc926481a1953c4e083b471f187e1f9aa87",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fce844dcabd57b7d5ffdee669a3c0e0cb0bb4a6e1fd26afc09224f0c15d5b468",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "退款说明｜cloudflare",
+      "description": "区分本网站服务费用和 Cloudflare 账单，了解如何核对收费并提出退款请求。",
+      "index": false,
+      "canonical": "/https://site.example/refund/",
+      "navLabel": "退款说明｜cloudflare",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ec1b05abf203ec6ecbf9b890f65f5199853c042a537548ac106fae76fb9af77e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:802eb4bab6ccce0617cb2530b8107737246238392c543b44b414985dfdebf570",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "站点异常排查",
-    "href": "/"
-  },
-  {
-    "label": "服务与费用",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "站点异常排查",
+      "href": "/"
+    },
+    {
+      "label": "服务与费用",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#e7ebe4",
-  "surface": "#f9fcf8",
-  "text": "#192c24",
-  "accent": "#126343",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "dataDisplay": "成功稿中的金额只说明排版。仅有站点映射时应显示缺用量或费率，不显示金额；载入示例也须逐条解析后计算，不能复用稿中的固定金",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [],
-  "typeScale": 1.38,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#e7ebe4",
     "surface": "#f9fcf8",
     "text": "#192c24",
     "accent": "#126343",
-    "secondary": "#184e39",
-    "gradient": {
-      "angle": 165,
-      "from": "#cddbd1",
-      "to": "#a7c2b4"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "dataDisplay": "成功稿中的金额只说明排版。仅有站点映射时应显示缺用量或费率，不显示金额；载入示例也须逐条解析后计算，不能复用稿中的固定金",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [],
+    "typeScale": 1.38,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#e7ebe4",
+      "surface": "#f9fcf8",
+      "text": "#192c24",
+      "accent": "#126343",
+      "secondary": "#184e39",
+      "gradient": {
+        "angle": 165,
+        "from": "#cddbd1",
+        "to": "#a7c2b4"
+      },
+      "font": "'PingFang SC','Microsoft YaHei',sans-serif",
+      "headingFont": "'PingFang SC','Microsoft YaHei',sans-serif"
     },
-    "font": "'PingFang SC','Microsoft YaHei',sans-serif",
-    "headingFont": "'PingFang SC','Microsoft YaHei',sans-serif"
-  },
-  "variantDefaults": {
-    "tool": "浅色本地记录面，计算后展开归属分列"
-  },
-  "aestheticDirection": "分列交班",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.15
+    "variantDefaults": {
+      "tool": "浅色本地记录面，计算后展开归属分列"
     },
-    "textureOpacity": 0
+    "aestheticDirection": "分列交班",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.15
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "这笔费用归哪个站？",
+      "lede": "把站点用量与演练记录算成可复核的交接单。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "这笔费用归哪个站？",
-    "lede": "把站点用量与演练记录算成可复核的交接单。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "按站读数与未归属费用的分列交接单",
-            "capability": "incident-review"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "attribution"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "steps",
-            "source": "action-review"
-          },
-          {
-            "type": "steps",
-            "source": "recovery-proof"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "source": "project"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "back-to-tool"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps",
-          "source": "method"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "prose",
-          "source": "owner"
-        },
-        {
-          "type": "prose",
-          "source": "sources"
-        },
-        {
-          "type": "timeline",
-          "source": "pilot"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "联系维护者的真实留言表单及发送状态"
-        },
-        {
-          "type": "prose",
-          "source": "results"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "prose",
-          "source": "urgent"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "authority"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "prose",
-          "source": "production"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "local"
-        },
-        {
-          "type": "prose",
-          "source": "messages"
-        },
-        {
-          "type": "prose",
-          "source": "backup"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "site-data"
-        },
-        {
-          "type": "prose",
-          "source": "downloads"
-        },
-        {
-          "type": "prose",
-          "source": "questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "scope"
-        },
-        {
-          "type": "steps",
-          "source": "request"
-        },
-        {
-          "type": "prose",
-          "source": "rights"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -624,121 +357,406 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "incident-review",
-    "title": "计算费用与恢复缺口",
-    "jtbd": "将访客导入或填写的 Workers 与 D1 用量、站点映射、费率、变更与备份演练记录在浏览器计算为按站异常与起涨、分列费用、风险提示、实测恢复缺口及人工干预前后差值，并生成可导出的本地交接单。",
-    "inputs": [
-      {
-        "id": "records",
-        "kind": "text",
-        "label": "或填写逐行 JSON",
-        "multiline": true
-      },
-      {
-        "id": "file",
-        "kind": "file",
-        "label": "选择记录文件",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "七天20站，16800行约1.12 MB UTF-8 逐行 JSON；可有共享映射与演练摘要"
-        }
-      }
-    ],
-    "output": {
-      "label": "本地交接单",
-      "description": "按资源和同口径时间窗合并；显示费用归属、异常及起涨、覆盖与估算延迟、高风险变更、人工动作前后差值，实际核对通过的数据时间、可能丢失时长和演练耗时；缺证据不估。按字节与记录数显示读取、校验及汇总，可取消，以本地文件导出。"
-    },
-    "acceptance": [
-      {
-        "id": "verified-order",
-        "given": {
-          "records": "{\"kind\":\"backup\",\"resource\":\"catalog-db\",\"backupTime\":\"2026-12-10T09:42:00Z\",\"checksum\":\"passed\",\"samplePassed\":true,\"dataTime\":\"2026-12-10T09:40:00Z\",\"incidentTime\":\"2026-12-10T10:00:00Z\",\"drillStart\":\"2026-12-10T10:05:00Z\",\"drillEnd\":\"2026-12-10T10:12:00Z\"}"
-        },
-        "expect": [
+  },
+  "routeCompositions": {
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "20 分钟"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "7 分钟"
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "owner"
+          },
+          {
+            "type": "prose",
+            "source": "sources"
+          },
+          {
+            "type": "timeline",
+            "source": "pilot"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "联系维护者的真实留言表单及发送状态"
+          },
+          {
+            "type": "prose",
+            "source": "results"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "urgent"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "authority"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "prose",
+            "source": "production"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "local"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "backup"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "site-data"
+          },
+          {
+            "type": "prose",
+            "source": "downloads"
+          },
+          {
+            "type": "prose",
+            "source": "questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "steps",
+            "source": "request"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "按站读数与未归属费用的分列交接单",
+                "capability": "incident-review"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "attribution"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "steps",
+                "source": "action-review"
+              },
+              {
+                "type": "steps",
+                "source": "recovery-proof"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "project"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "back-to-tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "incident-review",
+      "title": "计算费用与恢复缺口",
+      "jtbd": "将访客导入或填写的 Workers 与 D1 用量、站点映射、费率、变更与备份演练记录在浏览器计算为按站异常与起涨、分列费用、风险提示、实测恢复缺口及人工干预前后差值，并生成可导出的本地交接单。",
+      "inputs": [
+        {
+          "id": "records",
+          "kind": "text",
+          "label": "或填写逐行 JSON",
+          "multiline": true
+        },
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "选择记录文件",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "七天20站，16800行约1.12 MB UTF-8 逐行 JSON；可有共享映射与演练摘要"
+          }
+        }
+      ],
+      "output": {
+        "label": "本地交接单",
+        "description": "按资源和同口径时间窗合并；显示费用归属、异常及起涨、覆盖与估算延迟、高风险变更、人工动作前后差值，实际核对通过的数据时间、可能丢失时长和演练耗时；缺证据不估。按字节与记录数显示读取、校验及汇总，可取消，以本地文件导出。"
+      },
+      "acceptance": [
+        {
+          "id": "verified-order",
+          "given": {
+            "records": "{\"kind\":\"backup\",\"resource\":\"catalog-db\",\"backupTime\":\"2026-12-10T09:42:00Z\",\"checksum\":\"passed\",\"samplePassed\":true,\"dataTime\":\"2026-12-10T09:40:00Z\",\"incidentTime\":\"2026-12-10T10:00:00Z\",\"drillStart\":\"2026-12-10T10:05:00Z\",\"drillEnd\":\"2026-12-10T10:12:00Z\"}"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "20 分钟"
+            },
+            {
+              "kind": "contains",
+              "value": "7 分钟"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "原生浏览器后台线程本地计算；记录与导出内容不进入遥测，无模型或运维接口。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "将访客导入或填写的 Workers 与 D1 用量、站点映射、费率、变更与备份演练记录在浏览器计算为按站异常与起涨、分列费用、风险提示、实测恢复缺口及人工干预前后差值，并生成可导出的本地交接单。"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "原生浏览器后台线程本地计算；记录与导出内容不进入遥测，无模型或运维接口。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["将访客导入或填写的 Workers 与 D1 用量、站点映射、费率、变更与备份演练记录在浏览器计算为按站异常与起涨、分列费用、风险提示、实测恢复缺口及人工干预前后差值，并生成可导出的本地交接单。"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "252d690da42909fe962115044dc59d5582d696ad295930a67293c987ddd60bdc",
   "assetPlan": [],
   "recipeCss": ":root{--background:#e7ebe4;--surface:#f9fcf8;--text:#192c24;--accent:#126343;--on-accent:#fff;--surface-alt:#d9e7da;--line:#65776c;--radius:6px}body{background:var(--background);color:var(--text);font-family:'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.8;overflow-wrap:anywhere}.ss-header,.ss-hero{background:#184e39;color:white}.ss-header a{color:inherit}.ss-tool{color:var(--text);background:var(--surface);border-radius:var(--radius)}.ss-drop{background:#e2eee4;border:2px dashed #52725c}.ss-drop:hover,.ss-drop.drag-over{background:#bedcc7;border-style:solid}.ss-primary{background:var(--accent);color:white;border-radius:4px}.ss-primary:hover{background:#09472e}.ss-primary:active,.ss-secondary:active,.ss-drop:active{background:#073822;color:white;transform:translateY(2px)}.ss-primary[aria-disabled=true],button:disabled{background:#c1d9c8;color:#304a37}.ss-secondary,textarea,select{background:var(--surface);border:2px solid var(--line);border-radius:4px}.ss-secondary:hover{background:#c8e0cb}textarea:hover,select:hover{border-color:#164b32}:focus-visible{outline:3px solid #aa7111;outline-offset:3px}[role=progressbar]{background:#d9e7da}[role=progressbar]>span{display:block;background:var(--accent)}strong,td{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "incident-review"
-  ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
+    "executableCapabilityIds": [
+      "incident-review"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
   "fontLinks": [],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "排查与复核",
-    "links": [
-      {
-        "label": "站点异常排查",
-        "href": "/"
-      },
-      {
-        "label": "服务与费用",
-        "href": "/pricing/"
-      },
-      {
-        "label": "项目与来源",
-        "href": "/about/"
-      },
-      {
-        "label": "联系维护者",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "数据与权利",
-    "links": [
-      {
-        "label": "数据处理说明",
-        "href": "/privacy/"
-      },
-      {
-        "label": "使用边界",
-        "href": "/terms/"
-      },
-      {
-        "label": "浏览器存储说明",
-        "href": "/cookies/"
-      },
-      {
-        "label": "退款说明",
-        "href": "/refund/"
-      }
+    {
+      "title": "排查与复核",
+      "links": [
+        {
+          "label": "站点异常排查",
+          "href": "/"
+        },
+        {
+          "label": "服务与费用",
+          "href": "/pricing/"
+        },
+        {
+          "label": "项目与来源",
+          "href": "/about/"
+        },
+        {
+          "label": "联系维护者",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "数据与权利",
+      "links": [
+        {
+          "label": "数据处理说明",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用边界",
+          "href": "/terms/"
+        },
+        {
+          "label": "浏览器存储说明",
+          "href": "/cookies/"
+        },
+        {
+          "label": "退款说明",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站由站主独立维护，与 Cloudflare 无隶属关系。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
     ]
   }
-],
-  "footerNote": "本站由站主独立维护，与 Cloudflare 无隶属关系。"
 }
