@@ -1,4 +1,5 @@
 'use client';
+import {track} from '@/lib/shipsite-events';
 import {useRef,useState,useEffect} from 'react';
 import example from '@/lib/drill-example.json';
 import {Dropzone,PrimaryAction} from '@/components/Layout';
@@ -10,7 +11,7 @@ export default function IncidentTool({t}:{t:ReturnType<typeof uiStringsFor>}){
 const [text,setText]=useState(''),[file,setFile]=useState<File|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[over,setOver]=useState(false),[progress,setProgress]=useState(0),[report,setReport]=useState<Report|null>(null);const worker=useRef<Worker|null>(null),picker=useRef<HTMLInputElement>(null),area=useRef<HTMLTextAreaElement>(null),output=useRef<HTMLDivElement>(null);
 useEffect(()=>()=>worker.current?.terminate(),[]);useEffect(()=>{if(report&&output.current&&output.current.getBoundingClientRect().top>window.innerHeight-120)output.current.scrollIntoView({block:'start'})},[report]);
 function stop(){worker.current?.terminate();worker.current=null;setBusy(false)}function reset(){stop();setReport(null);setError('')}function choose(f:File|null){reset();if(f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name))){setFile(null);if(picker.current)picker.current.value='';setError(t.incidentUnsupported);return}setFile(f);if(f)setText('')}
-function run(){if(busy){stop();return}if(!file&&!text.trim()){setError(t.incidentEmpty);area.current?.focus();return}reset();setBusy(true);setProgress(0);try{const w=new Worker('/tools/incident-review.js');worker.current=w;w.onmessage=({data})=>{if(worker.current!==w)return;if(data.result){setReport(data.result);stop()}else if(data.error){setError(`${t.incidentError} (${data.line} ${t.incidentLine})`);stop()}else if(data.size)setProgress(Math.min(99,Math.round(100*data.bytes/data.size)))};w.onerror=()=>{if(worker.current!==w)return;setError(t.incidentError);stop()};w.postMessage({file,text,source:!file&&text.trim()===sampleText?"example":"provided"})}catch{stop();setError(t.incidentError)}}
+function run(){if(busy){stop();return}if(!file&&!text.trim()){setError(t.incidentEmpty);area.current?.focus();return}track('tool_start');reset();setBusy(true);setProgress(0);try{const w=new Worker('/tools/incident-review.js');worker.current=w;w.onmessage=({data})=>{if(worker.current!==w)return;if(data.result){track('result',{source:!file&&text.trim()===sampleText?'example':'provided'});setReport(data.result);stop()}else if(data.error){setError(`${t.incidentError} (${data.line} ${t.incidentLine})`);stop()}else if(data.size)setProgress(Math.min(99,Math.round(100*data.bytes/data.size)))};w.onerror=()=>{if(worker.current!==w)return;setError(t.incidentError);stop()};w.postMessage({file,text,source:!file&&text.trim()===sampleText?"example":"provided"})}catch{stop();setError(t.incidentError)}}
 function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='incident-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}const mins=(n:number|undefined)=>n==null?t.incidentUnknown:`${n} ${t.incidentMinute}`;
 return <section className="ss-tool incident-tool" id="tool" data-capability="incident-review" data-operation="incident-review" data-tool="incident-review" data-state={busy?'working':report?'success':error?'error':'idle'} aria-label={t.incidentRun}>
 <div onDragOver={e=>{e.preventDefault();setOver(true)}} onDragLeave={()=>setOver(false)} onDrop={e=>{e.preventDefault();setOver(false);choose(e.dataTransfer.files[0]||null)}}>
@@ -30,7 +31,7 @@ return <section className="ss-tool incident-tool" id="tool" data-capability="inc
 <header>
 <h2>{t.incidentDone}
 </h2>
-<button className="ss-secondary" onClick={download}>{t.incidentExport}
+<button className="ss-secondary" data-shipsite-export="json" onClick={download}>{t.incidentExport}
 </button>
 </header>
 {report.source==='example'&&<p>本地演练示例，不代表生产站已恢复。</p>}
