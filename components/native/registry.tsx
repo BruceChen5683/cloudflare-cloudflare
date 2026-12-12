@@ -1,3 +1,4 @@
+import MigrationGuide from "./MigrationGuide";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -25,6 +26,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/d1-migration-checklist/": MigrationGuide,
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

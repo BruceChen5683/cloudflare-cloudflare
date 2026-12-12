@@ -238,6 +238,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/d1-migration-checklist/",
+      "contentKey": "d1-migration-checklist",
+      "role": "guide",
+      "title": "Cloudflare D1 批量迁移用量核对：试跑与暂停清单",
+      "description": "在 Cloudflare D1 批量迁移前，先分清读取行数、写入行数和迁移记录条数，再用小批量试跑对照同一数据库的等长时间窗口。示例说明并发业务和数据延迟如何干扰判断；附暂停下一批的条件和值班交接清单，并可回到首页核对用量、站点映射和发布记录。",
+      "index": true,
+      "navLabel": "D1 迁移用量核对",
+      "lastModified": "2026-12-12",
+      "canonical": "/d1-migration-checklist/"
     }
   ],
   "nav": [
@@ -715,6 +726,10 @@
           "href": "/"
         },
         {
+          "label": "D1 迁移用量核对",
+          "href": "/d1-migration-checklist/"
+        },
+        {
           "label": "服务与费用",
           "href": "/pricing/"
         },
@@ -758,5 +773,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-ZL55R3Q837"
   }
 }

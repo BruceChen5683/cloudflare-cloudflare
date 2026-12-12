@@ -11,7 +11,7 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
       </Section>
       {content.sections.map(s => (
         <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
-          {s.items && <Points items={s.items}/>}
+          {s.id === "method" && <a href="/d1-migration-checklist/">D1 迁移用量核对</a>}{s.items && <Points items={s.items}/>}
         </Section>
       ))}
     </main>
