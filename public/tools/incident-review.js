@@ -3,15 +3,15 @@ const valid = n => typeof n==='number' && Number.isFinite(n) && n>=0;
 const stamp = s => typeof s==='string' && /(Z|[+-]\d\d:\d\d)$/.test(s) ? Date.parse(s) : NaN;
 const elapsed=(a,b)=>{const n=(stamp(b)-stamp(a))/60000;return n>=0?Math.round(n*100)/100:null};
 const key=(...parts)=>JSON.stringify(parts);
-self.onmessage=async({data:{file,text}})=>{
- let line=0,bytes=0,tail='',bad=0;const rows=[],blob=file||new Blob([text]),size=blob.size,at=new Date().toISOString();
+self.onmessage=async({data:{file,text,source='provided'}})=>{
+ let line=0,bytes=0,tail='',bad=0;const rows=[],size=file?file.size:new TextEncoder().encode(text).byteLength,at=new Date().toISOString();
  const progress=stage=>postMessage({stage,bytes,size,count:rows.length});
  const fail=(n)=>{bad=n;throw Error('schema')};
  const parse=s=>{line++;if(!s.trim())return;let r;try{r=JSON.parse(s)}catch{throw Error('json')}
  if(!r||!['usage','rate','mapping','change','backup','action','alert'].includes(r.kind)||typeof r.resource!=='string'||!r.resource.trim()||['site','account','metric','unitName','action','change','risk','backupTime','time'].some(f=>r[f]!=null&&typeof r[f]!=='string'))fail(line);
  if(r.kind==='usage'&&(!['Workers','D1'].includes(r.product)||!valid(r.value)||!r.metric||!Number.isFinite(stamp(r.time))||!valid(r.windowMinutes)||!r.windowMinutes))fail(line);
  rows.push({...r,line})};
- try{progress('read');const dec=new TextDecoder('utf-8',{fatal:true});for(let i=0;i<size;i+=131072){const buf=await blob.slice(i,i+131072).arrayBuffer();bytes+=buf.byteLength;const lines=(tail+dec.decode(buf,{stream:true})).split('\n');tail=lines.pop();lines.forEach(parse);progress('validate')}parse(tail+dec.decode());if(!rows.length)throw Error('empty');progress('aggregate');
+ try{progress('read');if(!file){text.split('\n').forEach(parse);bytes=size}else{const dec=new TextDecoder('utf-8',{fatal:true});for(let i=0;i<size;i+=131072){const buf=await file.slice(i,i+131072).arrayBuffer();bytes+=buf.byteLength;const lines=(tail+dec.decode(buf,{stream:true})).split('\n');tail=lines.pop();lines.forEach(parse);progress('validate')}parse(tail+dec.decode())}if(!rows.length)throw Error('empty');progress('aggregate');
  const rates=new Map(),maps=new Map(),series=new Map(),groups=new Map();const group=site=>{if(!groups.has(site))groups.set(site,{site,usage:[],changes:[],alerts:[],actions:[],backups:[]});return groups.get(site)};
  for(const r of rows){const k=key(r.account,r.resource);if(r.kind==='mapping'){const names=maps.get(k)||new Set();for(const s of Array.isArray(r.sites)?r.sites:[r.site]){if(typeof s!=='string'||!s.trim())fail(r.line);names.add(s)}maps.set(k,names)}if(r.kind==='rate'){if(!valid(r.price)||!valid(r.unit)||!r.unit||!r.metric)fail(r.line);const rk=key(k,r.metric,r.unitName),old=rates.get(rk);if(old&&old.price/old.unit!==r.price/r.unit)fail(r.line);rates.set(rk,r)}}
  for(const r of rows){if(['rate','mapping'].includes(r.kind))continue;const k=key(r.account,r.resource),names=maps.get(k),site=names?.size>1?'shared':names?.size&&r.site&&!names.has(r.site)?'unassigned':r.site||Array.from(names||[])[0]||'unassigned',g=group(site);
@@ -27,6 +27,6 @@ self.onmessage=async({data:{file,text}})=>{
  const rate=rates.get(key(key(r.account,r.resource),r.metric,r.unitName));if(u.cost!==null&&rate&&base!==null&&r.billable===true&&rate.source&&rate.currency==='USD'&&!/percentile|p(50|90|95|99)|query.?count/i.test(r.metric))u.cost+=Math.max(0,d)*rate.price/rate.unit;else if(base===null||!rate||r.billable!==true||!rate.source||rate.currency!=='USD')u.cost=null;else u.cost=null;
  u.last=new Date(stamp(r.time)+r.windowMinutes*60000).toISOString();u.delay=elapsed(r.dataThrough,r.collectedAt);u.dataThrough=Number.isFinite(stamp(r.dataThrough))?r.dataThrough:null;prev=r}}
  for(const g of groups.values()){g.backups.sort((a,b)=>(stamp(b.backupTime)||0)-(stamp(a.backupTime)||0));for(const c of g.changes){const nearby=g.usage.filter(u=>u.account===c.account&&u.resource===c.resource&&u.start&&Number.isFinite(stamp(c.time))).sort((a,b)=>Math.abs(stamp(a.start)-stamp(c.time))-Math.abs(stamp(b.start)-stamp(c.time)))[0];c.offset=nearby?(stamp(c.time)-stamp(nearby.start))/60000:null}}
- if(!groups.size)fail(line);postMessage({result:{at,count:rows.length,bytes,size,groups:[...groups.values()]}})
+ if(!groups.size)fail(line);postMessage({result:{source,at,count:rows.length,bytes,size,groups:[...groups.values()]}})
  }catch(e){postMessage({error:['json','schema','empty'].includes(e.message)?e.message:'read',line:Math.max(1,bad||line)})}
 };
