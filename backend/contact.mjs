@@ -22,11 +22,13 @@ export async function contact(request, env) {
       }
       data = JSON.parse(raw + decoder.decode());
     } catch { return reply(400,{error:'invalid_request'}); }
-    if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(k=>!['message','email'].includes(k))) return reply(400,{error:'invalid_request'});
+    if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(k=>!['name','message','email'].includes(k))) return reply(400,{error:'invalid_request'});
+    if ('name' in data && (typeof data.name !== 'string' || data.name.length > 200)) return reply(400,{error:'invalid_request'});
+    const name = data.name?.trim() || '';
     const message = typeof data.message === 'string' && data.message.trim();
     const email = typeof data.email === 'string' ? data.email.trim() : null;
     if (!message || [...message].length > 2000 || ('email' in data && (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))) return reply(400,{error:'invalid_request'});
-    const write = await env.DB.prepare('INSERT INTO shipsite_contact_messages (id,message,email) VALUES (?,?,?)').bind(crypto.randomUUID(),message,email).run();
+    const write = await env.DB.prepare('INSERT INTO shipsite_contact_messages (id,message,email,path,payload) VALUES (?,?,?,?,?)').bind('msg_'+crypto.randomUUID().replaceAll('-','').slice(0,16),message,email,'/contact/',JSON.stringify({name,email:email||'',message})).run();
     if (!write.success) throw new Error('write_failed');
     return reply(201,{ok:true});
   } catch { return reply(503,{error:'contact_unavailable'}); }

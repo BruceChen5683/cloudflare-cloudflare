@@ -1,4 +1,4 @@
-const pages = new Set(['/','/pricing/','/about/','/contact/','/terms/','/refund/','/privacy/','/cookies/']);
+const pages = new Set(['/','/pricing/','/about/','/contact/','/terms/','/refund/','/privacy/','/cookies/','/d1-migration-checklist/']);
 const events = new Set(['page_view','task_start','task_complete','task_error','export','cta_click','price_view']);
 export async function recordEvent(req, env) {
   const reply = status => new Response(null, {status, headers:{'Cache-Control':'no-store'}});
@@ -14,7 +14,7 @@ export async function recordEvent(req, env) {
   for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>4096){await reader.cancel();return reply(413)}parts.push(value)}
   let e;try{e=JSON.parse(await new Blob(parts).text())}catch{return reply(400)}
   if(!e || !events.has(e.name) || !pages.has(e.path)) return reply(400);
-  const props={}; if(e.props?.probe===1) props.probe=1; if(e.props?.format==='json') props.format='json';
+  const props={}; if(e.name==='page_view' && e.props?.entrance===true) props.entrance=true; if(e.props?.probe===1) props.probe=1; if(e.props?.format==='json') props.format='json';
   if(Number.isFinite(e.props?.duration_ms) && e.props.duration_ms>=0) props.duration_ms=Math.round(e.props.duration_ms);
   const now=Date.now();const id='evt_'+crypto.randomUUID().replaceAll('-','').slice(-16);
   try {await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(now-90*86400000).toISOString()),env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(id,e.name,e.path,JSON.stringify(props),new Date(now).toISOString(),'')]);return reply(204)}catch{return reply(503)}
