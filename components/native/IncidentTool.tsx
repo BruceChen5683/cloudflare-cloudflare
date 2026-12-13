@@ -24,7 +24,7 @@ return <section className="ss-tool incident-tool" id="tool" data-capability="inc
 </div>
 <div className="paste-heading"><label htmlFor="records">{t.incidentPaste}
 </label><button type="button" className="incident-example" data-shipsite-example onClick={()=>{reset();setFile(null);if(picker.current)picker.current.value='';setText(sampleText);area.current?.focus({preventScroll:true})}}>{t.incidentExample}</button></div>
-{text===sampleText&&<small data-shipsite-example-credit>{t.incidentExampleCredit} <a href="https://creativecommons.org/publicdomain/zero/1.0/">{t.incidentExampleLicence}</a></small>}<textarea rows={3} ref={area} id="records" data-tool-input="records" value={text} onChange={e=>{reset();setText(e.target.value);setFile(null);if(picker.current)picker.current.value=''}}/>{error&&<p role="alert">{error}
+{text===sampleText&&<small data-shipsite-example-credit>{t.incidentExampleCredit} <a href="https://creativecommons.org/publicdomain/zero/1.0/">{t.incidentExampleLicence}</a></small>}<textarea rows={3} ref={area} id="records" data-tool-input="records" value={text} onInput={e=>{reset();setText(e.currentTarget.value);setFile(null);if(picker.current)picker.current.value=''}}/>{error&&<p role="alert">{error}
 </p>}<PrimaryAction data-jtbd-action="incident-review" data-tool-run="incident-review" aria-disabled={!file&&!text.trim()} onClick={run}>{busy?t.incidentStop:file||text.trim()?t.incidentRun:t.incidentNeed}
 </PrimaryAction>{busy&&<div role="status">{t.incidentWorking}<progress value={progress} max={100}/>
 </div>}{report&&<div ref={output} className="incident-result" data-tool-output="incident-review" data-state="result">
