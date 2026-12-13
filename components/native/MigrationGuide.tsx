@@ -1,3 +1,4 @@
+import LastUpdated from './LastUpdated';
 import guide from '@/content/d1-migration-checklist.json';
 import type {NativeRouteProps} from './registry';
 import {SiteHeader, SiteFooter} from '@/components/site/SiteChrome';
@@ -25,5 +26,6 @@ export default function MigrationGuide({route,config}: NativeRouteProps) {
         {section.items && <Points items={section.items}/>}
         {section.id === 'sources' && <p><a href="/about/">项目与来源</a></p>}
       </Section>)}
+      <LastUpdated date="2026-12-13"/>
     </main><SiteFooter config={config}/></>;
 }
