@@ -10,7 +10,19 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
         {content.ctas.map(c => <a key={c.href} href={c.href}>{c.label}</a>)}
       </Section>
       {content.sections.map(s => (
-        <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
+        <Section key={s.id} id={s.id} title={s.title} lead={s.id === 'scope' ? undefined : inline(s.body)}>
+          {s.id === 'scope' && (
+            <table aria-labelledby="scope-title">
+              <tbody>
+                {s.body.match(/[^。]+。?/g)?.map((sentence, index) => (
+                  <tr key={sentence}>
+                    <th scope="row">{['用量记录', '审计日志', '完整导出', '备份排查', '复制限制'][index]}</th>
+                    <td>{inline(sentence)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
           {s.id === "method" && <a href="/d1-migration-checklist/">D1 迁移用量核对</a>}{s.items && <Points ordered={s.id === "method"} items={s.id === "method" ? s.items.map(({title, body}) => ({title, text: body})) : s.items}/>}
         </Section>
       ))}
