@@ -1,1 +1,18 @@
-{}
+{
+  "/images/time-gap.png": {
+    "width": 600,
+    "height": 100,
+    "variants": [
+      {
+        "src": "/images/derived/time-gap.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/time-gap.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}
