@@ -1,5 +1,4 @@
 import LastUpdated from './LastUpdated';
-import guide from '@/content/d1-migration-checklist.json';
 import type {NativeRouteProps} from './registry';
 import {SiteHeader, SiteFooter} from '@/components/site/SiteChrome';
 import {Section, Points, inline} from '@/components/Layout';
@@ -14,18 +13,22 @@ function Block({text}: {text: string}) {
     </table></div>;
   }
   if (text.startsWith('- ')) return <ul>{lines.map(line => <li key={line}>{inline(line.slice(2))}</li>)}</ul>;
+  const emphasis = text.match(/^\*\*(.+?)\*\*(.*)$/);
+  if (emphasis) return <p><strong>{emphasis[1]}</strong>{inline(emphasis[2])}</p>;
   return <p>{inline(text)}</p>;
 }
 
-export default function MigrationGuide({route,config}: NativeRouteProps) {
+export default function D1Guide({route,config,content: guide}: NativeRouteProps) {
   return <><SiteHeader config={config} currentPath={route.path}/>
     <main id="main-content" className="inner inner-about">
       <Section level={1} title={guide.h1} lead={inline(guide.heroText)} band/>
       {guide.sections.map(section => <Section key={section.id} id={section.id} title={section.title}>
         {section.body.split('\n\n').map((text,i) => <Block key={i} text={text}/>)}
         {section.items && <Points items={section.items}/>}
+        {section.id === 'pause-conditions' && <p><a href="/d1-deleted-database-recovery/">D1 整库误删排查</a></p>}
+        {section.id === 'review-records' && <p><a href="/d1-migration-checklist/">D1 迁移用量核对</a> · <a href="/about/">项目与来源</a></p>}
         {section.id === 'sources' && <p><a href="/about/">项目与来源</a></p>}
       </Section>)}
-      <LastUpdated date="2026-12-13"/>
+      {route.lastModified && <LastUpdated date={route.lastModified}/>}
     </main><SiteFooter config={config}/></>;
 }

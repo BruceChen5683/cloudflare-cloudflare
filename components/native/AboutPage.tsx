@@ -23,6 +23,7 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
               </tbody>
             </table>
           )}
+          {s.id === "scope" && <a href="/d1-deleted-database-recovery/">D1 整库误删排查</a>}
           {s.id === "method" && <a href="/d1-migration-checklist/">D1 迁移用量核对</a>}{s.items && <Points ordered={s.id === "method"} items={s.id === "method" ? s.items.map(({title, body}) => ({title, text: body})) : s.items}/>}
         </Section>
       ))}
