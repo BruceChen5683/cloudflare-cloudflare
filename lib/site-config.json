@@ -249,6 +249,17 @@
       "navLabel": "D1 迁移用量核对",
       "lastModified": "2026-12-13",
       "canonical": "/d1-migration-checklist/"
+    },
+    {
+      "path": "/d1-deleted-database-recovery/",
+      "contentKey": "d1-deleted-database-recovery",
+      "role": "guide",
+      "title": "Cloudflare D1 整库误删后怎么恢复？404 排查与备份核验",
+      "description": "Cloudflare D1 Time Travel 返回 404，不等于整库已删，也不代表一定能恢复。按账户、数据库标识和审计记录判断下一步，了解何时联系官方支持、该保留哪些脱敏证据，再通过隔离还原和订单核对，确认哪份独立导出能用、实际读回了哪个时间点的数据。",
+      "index": true,
+      "navLabel": "D1 整库误删排查",
+      "lastModified": "2026-12-16",
+      "canonical": "/d1-deleted-database-recovery/"
     }
   ],
   "nav": [
@@ -728,6 +739,10 @@
         {
           "label": "D1 迁移用量核对",
           "href": "/d1-migration-checklist/"
+        },
+        {
+          "label": "D1 整库误删排查",
+          "href": "/d1-deleted-database-recovery/"
         },
         {
           "label": "服务与费用",

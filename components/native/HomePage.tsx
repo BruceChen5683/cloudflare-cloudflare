@@ -20,7 +20,7 @@ export default function HomePage({content,config,route}:NativeRouteProps){const 
   <p>{inline(s.items[0].body)}</p>
 </div>}
 {s.table&&<div className="ss-scroll"><table><caption>{s.table.caption} {s.table.lastCheckedAt}</caption><thead><tr>{s.table.columns.map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{s.table.rows.map((r,i)=><tr key={i}>{r.cells.map((c,j)=><td key={j}>{inline(c)}</td>)}</tr>)}</tbody></table></div>}
-{s.items&&<ReviewTable rows={s.items.slice(s.table ? 1 : 0)}/>}{s.id === "attribution" && <a href="/d1-migration-checklist/">D1 迁移用量核对</a>}{s.id === 'recovery-proof' && <div><img src="/images/time-gap.png" alt="上段在下段之前结束，两端之间留有间隔"/></div>}{s.steps&&<ReviewTable ordered rows={s.steps}/>}</Section>)}<Section title={t.faq} id="faq"><Faq items={content.faq||[]}/></Section>
+{s.items&&<ReviewTable rows={s.items.slice(s.table ? 1 : 0)}/>}{s.id === "attribution" && <a href="/d1-migration-checklist/">D1 迁移用量核对</a>}{s.id === 'recovery-proof' && <div><img src="/images/time-gap.png" alt="上段在下段之前结束，两端之间留有间隔"/></div>}{s.id === "recovery-proof" && <a href="/d1-deleted-database-recovery/">D1 整库误删排查</a>}{s.steps&&<ReviewTable ordered rows={s.steps}/>}</Section>)}<Section title={t.faq} id="faq"><Faq items={content.faq||[]}/></Section>
 {closing && <Section id={closing.id} title={closing.title}>
   <div className="ss-head"><p>{inline(closing.body)}</p></div>
   <a className="tool-return" href="#tool">{t.incidentNeed}</a>
