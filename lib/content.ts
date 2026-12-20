@@ -180,8 +180,8 @@ export function sanitizePageContent(page: PageContent): PageContent {
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
-      // The recovery guide uses line breaks to delimit table rows, list items and blocks.
-      body: section.id === 'partial-write' || page.sections.some(s => s.id === 'verify-backup')
+      // Preserve block boundaries before Markdown tables, even after a full sentence.
+      body: section.body?.includes('\n\n|') || section.id === 'partial-write' || page.sections.some(s => s.id === 'verify-backup')
         ? section.body.split('\n').map(sanitizeProse).join('\n')
         : sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
