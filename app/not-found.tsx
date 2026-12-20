@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/BrandMark";
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
@@ -90,7 +91,7 @@ export default function NotFound() {
             groups, painted by app/frame.css and the site's app/globals.css (Key Finder, 2026-12-11: a bare
             <header> and an unstyled list). The site may render its own SiteHeader and SiteFooter here instead. */}
         <Header
-          brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width={28} height={28} /> : null} />}
+          brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <BrandMark src={siteConfig.brandLogo} size={28} /> : null} />}
           menuLabel={copy.menu}
           links={links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
         />
