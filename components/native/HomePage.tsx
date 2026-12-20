@@ -15,7 +15,7 @@ function ReviewTable({rows, ordered = false}: {rows: {title:string; body:string}
 }
 export default function HomePage({content,config,route}:NativeRouteProps){const t=uiStringsFor(config.language);const closing=content.sections.find(s=>s.id==="back-to-tool");return <><SiteHeader config={config} currentPath={route.path}/><main id="main-content"><HeroTool title={content.h1}><IncidentTool t={t}/></HeroTool>
 <Section><div className="ss-head"><p>{inline(content.heroText)}</p></div></Section>
-{content.sections.filter(s=>s!==closing).map(s=><Section key={s.id} id={s.id} title={s.title}><div className="ss-head"><p>{inline(s.body)}</p></div>{s.table && s.items?.[0] && <div className="ss-head">
+{content.sections.filter(s=>s!==closing).map(s=><Section key={s.id} id={s.id} title={s.title}><div className={s.id === 'd1-spending-limit' ? 'ss-flow' : 'ss-head'}><p>{inline(s.body)}</p></div>{s.table && s.items?.[0] && <div className="ss-head">
   <h3>{s.items[0].title}</h3>
   <p>{inline(s.items[0].body)}</p>
 </div>}
