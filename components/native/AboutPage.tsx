@@ -6,12 +6,13 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
   return <>
     <SiteHeader config={config} currentPath={route.path}/>
     <main id="main-content" className="inner inner-about">
-      <Section level={1} title={content.h1} lead={inline(content.heroText)} band>
+      <Section level={1} title={content.h1} band>
+        <div className="ss-point"><p className="ss-lead lead">{inline(content.heroText)}</p></div>
         {content.ctas.map(c => <a key={c.href} href={c.href}>{c.label}</a>)}
       </Section>
       {content.sections.map(s => (
         <Section key={s.id} id={s.id} title={s.title}>
-          {s.id !== 'scope' && <div className="ss-head"><p>{inline(s.body)}</p></div>}
+          {s.id !== 'scope' && <div className="ss-point"><p>{inline(s.body)}</p></div>}
           {s.id === 'scope' && (
             <table aria-labelledby="scope-title">
               <tbody>
