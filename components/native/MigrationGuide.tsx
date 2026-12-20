@@ -12,7 +12,7 @@ function Block({text, wide}: {text: string; wide: boolean}) {
       <tbody>{rows.slice(2).map(row => <tr key={row[0]}>{row.map((cell,i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
     </table></div>;
   }
-  if (text.startsWith('- ')) return <ul>{lines.map(line => <li key={line}>{inline(line.slice(2))}</li>)}</ul>;
+  if (text.startsWith('- ')) return <ul className="ss-stack">{lines.map(line => <li key={line}>{inline(line.slice(2))}</li>)}</ul>;
   const emphasis = text.match(/^\*\*(.+?)\*\*(.*)$/);
   const paragraph = emphasis
     ? <p><strong>{emphasis[1]}</strong>{inline(emphasis[2])}</p>
