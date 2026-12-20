@@ -18,7 +18,7 @@ _(none yet)_
 - 2026-12-11 · 候选时间落在参考窗口内，只标「值得查询」；生成或复制交接单不代表恢复成功。 — why: 浏览器无法确认书签或业务数据，只有授权维护者完成官方操作并对照独立业务基准后，才能登记「维护者已核对」。 (from run_eb422594-221-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-20 · QA keeps finding: site-outcome:unreachable: / did not open (navigation timeout) — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_59c76856-a5c-infra-qa)
 
 ## Lessons
 _(none yet)_

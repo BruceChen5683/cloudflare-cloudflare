@@ -1,7 +1,6 @@
 'use client';
 import {useRef,useState,useEffect} from 'react';
 import {track} from '@/lib/shipsite-events';
-import {reviewText} from '@/public/tools/incident-core.js';
 function measure(name:string){
  window.setTimeout(()=>{try{track(name,{tool:'incident-review'})}catch{/* Optional measurement must not interrupt local work. */}},0);
 }
@@ -14,14 +13,16 @@ type Report={source:"example"|"provided";at:string;count:number;groups:{site:str
 export default function IncidentTool({t}:{t:ReturnType<typeof uiStringsFor>}){
 const [text,setText]=useState(''),[file,setFile]=useState<File|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[over,setOver]=useState(false),[progress,setProgress]=useState(0),[report,setReport]=useState<Report|null>(null);const worker=useRef<Worker|null>(null),picker=useRef<HTMLInputElement>(null),area=useRef<HTMLTextAreaElement>(null),output=useRef<HTMLDivElement>(null);
 const deadline=useRef<number|undefined>(undefined);
+const generation=useRef(0);
 function dispose(){
+ generation.current++;
  window.clearTimeout(deadline.current);
  worker.current?.terminate();worker.current=null;
 }
 useEffect(()=>{setText(area.current?.value??"");return dispose},[]);
 useEffect(()=>{if(report&&output.current&&output.current.getBoundingClientRect().top>window.innerHeight-120)output.current.scrollIntoView({block:'start'})},[report]);
 function stop(){dispose();setBusy(false)}function reset(){stop();setReport(null);setError('')}function choose(f:File|null){reset();if(f&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name))){setFile(null);if(picker.current)picker.current.value='';setError(t.incidentUnsupported);return}setFile(f);if(f){setText('');if(area.current)area.current.value=''}}
-function run(){
+async function run(){
  if(busy){stop();return}
  const records=file?'':area.current?.value??'';
  reset();
@@ -36,16 +37,21 @@ function run(){
  }
  function complete(result:Report){stop();setReport(result);measure('task_complete')}
  try{
+   setBusy(true);setProgress(0);
+   const id=generation.current;
+   const abort=()=>{if(generation.current===id)fail()};
+   deadline.current=window.setTimeout(abort,60000);
    if(!file&&records.length<=16384){
+     const core=await import('@/public/tools/incident-core.js').catch(()=>null);
+     if(generation.current!==id)return;
+     if(!core){fail();return}
+     const {reviewText}=core;
      const data=reviewText(records,source,at);
      if(data.result)complete(data.result);else fail(data.line);
      return;
    }
-   setBusy(true);setProgress(0);
    const w=new Worker('/tools/incident-review.js',{type:'module'});
    worker.current=w;
-   const abort=()=>{if(worker.current===w)fail()};
-   deadline.current=window.setTimeout(abort,60000);
    w.onerror=abort;w.onmessageerror=abort;
    w.onmessage=({data})=>{
      if(worker.current!==w)return;
