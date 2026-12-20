@@ -10,7 +10,8 @@ export default function AboutPage({content, config, route}: NativeRouteProps) {
         {content.ctas.map(c => <a key={c.href} href={c.href}>{c.label}</a>)}
       </Section>
       {content.sections.map(s => (
-        <Section key={s.id} id={s.id} title={s.title} lead={s.id === 'scope' ? undefined : inline(s.body)}>
+        <Section key={s.id} id={s.id} title={s.title}>
+          {s.id !== 'scope' && <div className="ss-head"><p>{inline(s.body)}</p></div>}
           {s.id === 'scope' && (
             <table aria-labelledby="scope-title">
               <tbody>
