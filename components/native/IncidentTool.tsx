@@ -30,12 +30,10 @@ async function run(){
  if(!file&&!records.trim()){setError(t.incidentEmpty);area.current?.focus();return}
  const source=!file&&records.trim()===sampleText?'example':'provided';
  const at=new Date().toISOString();
- measure('task_start');
  function fail(line?:number){
    stop();setError(line?`${t.incidentError} (${line} ${t.incidentLine})`:t.incidentError);
-   measure('task_error');
  }
- function complete(result:Report){stop();setReport(result);measure('task_complete')}
+ function complete(result:Report){stop();setReport(result)}
  try{
    setBusy(true);setProgress(0);
    const id=generation.current;
