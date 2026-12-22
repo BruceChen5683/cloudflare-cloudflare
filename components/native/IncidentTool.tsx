@@ -1,9 +1,5 @@
 'use client';
 import {useRef,useState,useEffect} from 'react';
-import {track} from '@/lib/shipsite-events';
-function measure(name:string){
- window.setTimeout(()=>{try{track(name,{tool:'incident-review'})}catch{/* Optional measurement must not interrupt local work. */}},0);
-}
 import example from '@/lib/drill-example.json';
 import {Dropzone,PrimaryAction} from '@/components/Layout';
 import type {uiStringsFor} from '@/lib/ui-strings';
@@ -60,7 +56,7 @@ async function run(){
    w.postMessage({file,text:records,source,at});
  }catch{fail()}
 }
-function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='incident-review.json';a.click();measure('export');setTimeout(()=>URL.revokeObjectURL(url),1000)}const mins=(n:number|undefined)=>n==null?t.incidentUnknown:`${n} ${t.incidentMinute}`;
+function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='incident-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}const mins=(n:number|undefined)=>n==null?t.incidentUnknown:`${n} ${t.incidentMinute}`;
 return <section className="ss-tool incident-tool" id="tool" data-capability="incident-review" data-operation="incident-review" data-tool="incident-review" data-state={busy?'working':report?'success':error?'error':'idle'} aria-label={t.incidentRun}>
 <div onDragOver={e=>{e.preventDefault();setOver(true)}} onDragLeave={()=>setOver(false)} onDrop={e=>{e.preventDefault();setOver(false);choose(e.dataTransfer.files[0]||null)}}>
 <Dropzone over={over} choose={t.incidentFile} file={<input ref={picker} type="file" aria-label={t.incidentFile} data-tool-input="file" accept=".jsonl,.ndjson,.txt" onChange={e=>choose(e.target.files?.[0]||null)}/>}>
@@ -82,7 +78,7 @@ return <section className="ss-tool incident-tool" id="tool" data-capability="inc
 <button type="button" data-shipsite-export="json" className="ss-secondary" onClick={download}>{t.incidentExport}
 </button>
 </header>
-{report.source==='example'&&<p>本地演练示例，不代表生产站已恢复。</p>}
+{report.source==='example'?<p>本地演练示例，不代表生产站已恢复。</p>:<p data-shipsite-review-prompt>交接单里哪些信息有用，哪些还不清楚？<a href="/contact/" target="_blank" rel="noopener">反馈使用体验（新窗口）</a>，请勿附上原始记录或凭据。</p>}
 <p>{t.incidentEstimate}：{report.at}　{t.incidentCount}：{report.count}
 </p>{report.groups.map(g=>
 <article key={g.site}>
